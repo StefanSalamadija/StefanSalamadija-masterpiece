@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuća na selu — idejni nacrt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* VOICE: miran, praktičan, kao arhitektov list sa skicom — za čovjeka koji gradi svoju kuću.
+   IDEA: list idejnog projekta: veliki 3D model gore, tlocrti sa kotama ispod, lista prostorija.
+   PICTURE: 3D kuća na placu (kamen, bijela fasada, crijep, terasa, bazen), sa presjekom po spratovima.
+   COLOUR and TYPE: bijela podloga, tamno mastilo, crijep #b4532a kao jedini akcenat; Hanken Grotesk.
+   LAYOUT: naslov skromno gore, model preko cijele širine, pa tlocrt + tabela u dvije kolone, pa pretpostavke i pitanja. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#1c1b19,#ecebe7);--mute:light-dark(#66625b,#a6a29a);--line:light-dark(#e4e1db,#2e2c29);--card:light-dark(#f6f5f2,#1d1c1a);--acc:#b4532a;--acc2:light-dark(#8e3d1c,#e08a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 8px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--mute);max-width:68ch;margin:0}
+.ver{display:inline-block;font-size:13px;color:var(--acc2);font-weight:700;margin-bottom:10px}
+.viewer{position:relative;height:min(68vh,640px);min-height:380px;border-radius:14px;overflow:hidden;background:linear-gradient(#cfe3ee,#eef4f2 70%);margin-top:18px}
+.viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.viewer .tabs{position:absolute;left:12px;top:12px;right:12px}
+.tab{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.viewer .tab{background:rgba(255,255,255,.92);color:#1c1b19;border-color:rgba(0,0,0,.08)}
+.tab[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.viewer .tab[aria-pressed=true]{background:var(--acc);color:#fff}
+.tab:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#1c1b19;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:12px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#45423d;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.fig1{background:var(--card);border-radius:12px;padding:12px 14px}
+.fig1 b{display:block;font-size:clamp(22px,2.6vw,28px);line-height:1.1;white-space:nowrap}
+.fig1 span{font-size:13px;color:var(--mute)}
+.plan{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:16px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.sheet svg{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+ul,ol{padding-left:1.2em;margin:8px 0 0}li{margin:6px 0}
+.q li b{color:var(--acc2)}
+.edge{border-top:1px solid var(--line)}
+@media(max-width:900px){.plan,.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.tab{font-size:14px;padding:0 12px}.viewer{height:62vh}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <span class="ver">Idejni nacrt · verzija 1 · decembar 2026</span>
+  <h1>Kuća na selu: prizemlje, sprat i potkrovlje na osnovi 12 × 9 m</h1>
+  <p class="lead">Garaža i teretana dolje, otvoreni dnevni prostor sa velikom terasom na prvom spratu, dvije spavaće sobe gore. Tradicionalni stil: kamen u prizemlju, bijela fasada, drvene škure, krov na četiri vode od crijepa. Plac je za sada pretpostavljen.</p>
+  <div class="viewer" id="viewer">
+   <div class="load" id="load">Učitavam 3D model…</div>
+   <div class="tabs" role="group" aria-label="Prikaz modela">
+    <button class="tab" data-v="-1" aria-pressed="true">Spolja</button>
+    <button class="tab" data-v="0" aria-pressed="false">Prizemlje</button>
+    <button class="tab" data-v="1" aria-pressed="false">1. sprat</button>
+    <button class="tab" data-v="2" aria-pressed="false">Potkrovlje</button>
+   </div>
+   <div class="hint">Okreni prstom · uvećaj sa dva prsta</div>
+  </div>
+  <div class="figs">
+   <div class="fig1"><b id="fBr">324 m²</b><span>bruto, sva tri nivoa</span></div>
+   <div class="fig1"><b>≈ 270 m²</b><span>korisno (neto), procjena</span></div>
+   <div class="fig1"><b>42 m²</b><span>terasa na 1. spratu</span></div>
+   <div class="fig1"><b>≈ 11,2 m</b><span>visina do sljemena krova</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Tlocrti po nivoima</h2>
+  <div class="tabs" role="group" aria-label="Izbor nivoa" id="ptabs">
+   <button class="tab" data-f="0" aria-pressed="true">Prizemlje</button>
+   <button class="tab" data-f="1" aria-pressed="false">1. sprat</button>
+   <button class="tab" data-f="2" aria-pressed="false">Potkrovlje</button>
+  </div>
+  <div class="plan">
+   <div class="sheet"><svg id="plan" viewBox="-1.8 -1.6 15.6 16" role="img" aria-label="Tlocrt"></svg></div>
+   <div>
+    <h3 id="ptitle"></h3>
+    <p class="note" id="pdesc" style="margin-top:0"></p>
+    <table><thead><tr><th>Prostorija</th><th class="n">Mjere</th><th class="n">m²</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>Ukupno nivo</td><td></td><td class="n" id="tot"></td></tr></tfoot></table>
+    <p class="note">Mjere su do osovina zidova, idejno. Vrata i tačni zidovi dolaze sa arhitektom.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band edge">
+ <div class="wrap cols">
+  <div>
+   <h2>Šta sam pretpostavio</h2>
+   <ul>
+    <li><b>Plac 25 × 40 m</b> (1.000 m²), ravan, ulica s juga. Kad kupiš plac, kuću pomjerim i okrenem prema stvarnom suncu i pogledu.</li>
+    <li><b>Spratna visina 3,0 m.</b> Potkrovlje ima nadzidak od 1,6 m i krov nagiba 35°, pa su sobe gore pune visine u sredini.</li>
+    <li><b>Terasa 12 × 3,5 m</b> stoji na stubovima iznad ulaza i garaže, pa je dolje natkriven ulaz. Spoljnim stepenicama silaziš do bazena i ljetnje kuhinje.</li>
+    <li><b>Bazen 8 × 4 m</b> istočno od kuće. <b>Ljetnja kuhinja</b> sa pergolom i krovićem je ispred bazena.</li>
+    <li><b>Prostor za igru / TV</b> u potkrovlju je moj prijedlog za višak prostora. Može postati gostinjska soba ili veća dječija.</li>
+    <li>Površine su <b>bruto</b>, do spoljne ivice zidova. Korisna površina je oko 15% manja, a u potkrovlju dio ispod kosog krova vrijedi manje.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Pitanja za sljedeću verziju</h2>
+   <ol class="q">
+    <li><b>Terasa:</b> da li da bude natkrivena (krov nad terasom) ili otvorena kao sad?</li>
+    <li><b>Garaža:</b> je li dovoljna za 2 auta (6 × 6 m) ili treba mjesto i za traktor, prikolicu, kombi?</li>
+    <li><b>Grijanje:</b> drva/pelet, toplotna pumpa ili nešto drugo? Od toga zavisi veličina kotlarnice i da li treba kamin u dnevnoj.</li>
+    <li><b>Gosti:</b> nema posebne gostinjske sobe. Da li radna soba može služiti i za goste?</li>
+    <li><b>Teretana:</b> 18 m² sa tušem do nje. Treba li veća, ili sauna?</li>
+    <li><b>Stil:</b> pošalji 3–5 slika kuća koje ti se sviđaju, pa podesim kamen, boju fasade i škure.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band edge">
+ <div class="wrap">
+  <h2>Šta ponijeti arhitekti</h2>
+  <ul>
+   <li>Ovaj link: 3D model, tlocrti i spisak prostorija.</li>
+   <li>Urbanističko-tehničke uslove za parcelu iz opštine: dozvoljena spratnost, visina, udaljenost od međa i procenat izgrađenosti. Prije kupovine provjeri da li je P+1+Pk dozvoljeno.</li>
+   <li>Kopiju plana i list nepokretnosti iz katastra, a po mogućnosti i geodetski snimak terena.</li>
+   <li>Okvirni budžet, da odmah znate da li kvadratura ima smisla.</li>
+  </ul>
+ </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// ---------- podaci ----------
+const C={gar:'#d9d4cb',srv:'#e3e0d8',wet:'#cfe6ea',liv:'#f3dfc4',sle:'#d8e2f1',cir:'#eeeae3',wrk:'#e2ecd6',out:'#ead7c6'};
+const F=[
+ {name:'Prizemlje',desc:'Ulaz je s juga, pod terasom. Iz hola se ide u garažu, teretanu i na stepenice. Iza garaže su radionica i kotlarnica, a iza teretane tuš i perionica.',rooms:[
+  ['Garaža (2 auta)',0,0,6,6,'gar'],['Radionica / ostava',0,6,3.6,3,'srv'],['Kotlarnica',3.6,6,2.4,3,'srv'],
+  ['Ulazni hol',6,0,2.6,5.4,'cir'],['Stepenište',6,5.4,2.6,3.6,'st'],['Teretana',8.6,0,3.4,5.4,'wrk'],
+  ['Tuš + WC',8.6,5.4,3.4,2,'wet'],['Perionica',8.6,7.4,3.4,1.6,'srv']]},
+ {name:'1. sprat — dnevni dio',desc:'Jedan otvoren prostor od 77 m²: dnevna soba, trpezarija i kuhinja. Velika staklena vrata vode na južnu terasu, a sa nje spoljne stepenice silaze do bazena. Na sjevernoj strani su radna soba, WC i špajz.',rooms:[
+  ['Dnevna soba',0,0,6.5,5.4,'liv'],['Trpezarija',6.5,0,5.5,5.4,'liv'],['Kuhinja',8.6,5.4,3.4,3.6,'liv'],
+  ['Stepenište',6,5.4,2.6,3.6,'st'],['WC',3.8,5.4,2.2,1.8,'wet'],['Špajz',3.8,7.2,2.2,1.8,'srv'],
+  ['Radna soba',0,5.4,3.8,3.6,'wrk'],['Terasa',0,-3.5,12,3.5,'out']]},
+ {name:'Potkrovlje — spavaći dio',desc:'Master spavaća soba ima svoj garderober i kupatilo. Dječija soba ima kupatilo do sebe. Između njih je prostor za igru ili TV, otvoren prema hodniku.',rooms:[
+  ['Master spavaća',0,0,4.6,5.4,'sle'],['Garderober',0,5.4,3,3.6,'srv'],['Kupatilo (master)',3,5.4,3,3.6,'wet'],
+  ['Igra / TV',4.6,0,4,3.4,'cir'],['Hodnik',4.6,3.4,4,2,'cir'],['Dječija soba',8.6,0,3.4,5.4,'sle'],
+  ['Kupatilo (djeca)',8.6,5.4,3.4,2.2,'wet'],['Ostava',8.6,7.6,3.4,1.4,'srv'],['Stepenište',6,5.4,2.6,3.6,'st']]}
+];
+C.st='#cdc7bd';
+const fmt=n=>(Math.round(n*10)/10).toFixed(n%1?1:0).replace('.',','),fd=n=>n.toFixed(2).replace('.',',');
+const area=r=>r[3]*r[4];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- 2D tlocrt ----------
+const svg=document.getElementById('plan');
+function plan(fi){
+ const f=F[fi],Y=y=>9-y;let o='';
+ const rr=f.rooms.slice().sort((a,b)=>(a[5]==='out')-(b[5]==='out'));
+ o+=`<rect x="-1.8" y="-1.6" width="15.6" height="16" fill="#fff"/>`;
+ for(const r of rr){const[n,x,y,w,h,k]=r;
+  o+=`<rect x="${x}" y="${Y(y+h)}" width="${w}" height="${h}" fill="${C[k]}" stroke="#3b3934" stroke-width="${k==='out'?0.04:0.08}" ${k==='out'?'stroke-dasharray=".2 .12"':''}/>`;
+  if(k==='st'){for(let i=1;i<9;i++){const yy=Y(y)-i*h/9;o+=`<line x1="${x+0.1}" x2="${x+w/2-0.05}" y1="${yy}" y2="${yy}" stroke="#7d776d" stroke-width="0.03"/><line x1="${x+w/2+0.05}" x2="${x+w-0.1}" y1="${yy}" y2="${yy}" stroke="#7d776d" stroke-width="0.03"/>`}
+   o+=`<line x1="${x+w/2}" x2="${x+w/2}" y1="${Y(y+h)+0.1}" y2="${Y(y)-0.1}" stroke="#7d776d" stroke-width="0.04"/>`}
+  const cx=x+w/2,cy=Y(y+h/2),big=w>=3&&h>=2.4,fs=big?0.42:0.3;
+  const nm=k==='st'?'':n.replace(/ \(.*\)/,''),sub=(/\((.*)\)/.exec(n)||[])[1];
+  if(nm){o+=`<text x="${cx}" y="${cy-(big?0.1:0.04)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1c1b19">${esc(nm)}</text>`;
+   o+=`<text x="${cx}" y="${cy+fs+(big?0.05:0.02)}" text-anchor="middle" font-size="${fs*0.82}" fill="#55514a">${sub&&w>=3?esc(sub)+' · ':''}${fmt(area(r))} m²</text>`}
+ }
+ o+=`<rect x="0" y="0" width="12" height="9" fill="none" stroke="#1c1b19" stroke-width="0.3"/>`;
+ // kote
+ const dim=(x1,y1,x2,y2,t,vert)=>{let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b4532a" stroke-width="0.035"/>`;
+  for(const[a,b]of[[x1,y1],[x2,y2]])s+=`<line x1="${a-0.15}" y1="${b+0.15}" x2="${a+0.15}" y2="${b-0.15}" stroke="#b4532a" stroke-width="0.05"/>`;
+  const mx=(x1+x2)/2,my=(y1+y2)/2;
+  s+=vert?`<text x="${mx-0.18}" y="${my}" font-size="0.36" fill="#b4532a" text-anchor="middle" transform="rotate(-90 ${mx-0.18} ${my})">${t}</text>`:`<text x="${mx}" y="${my-0.18}" font-size="0.36" fill="#b4532a" text-anchor="middle">${t}</text>`;return s};
+ o+=dim(0,-0.8,12,-0.8,'12,00 m');o+=dim(-0.9,0,-0.9,9,'9,00 m',1);
+ if(fi===1)o+=dim(-0.9,9,-0.9,12.5,'3,50',1);
+ // sjever
+ o+=`<g transform="translate(13.1 -0.6)"><path d="M0 -0.55 L0.3 0.35 L0 0.18 L-0.3 0.35Z" fill="#1c1b19"/><text y="0.95" font-size="0.36" text-anchor="middle" font-weight="700" fill="#1c1b19">S</text></g>`;
+ o+=`<text x="6" y="${fi===1?13.6:10.4}" font-size="0.36" text-anchor="middle" fill="#66625b">jug · ulica ↓</text>`;
+ svg.innerHTML=o;
+ document.getElementById('ptitle').textContent=f.name;
+ document.getElementById('pdesc').textContent=f.desc;
+ const ins=f.rooms.filter(r=>r[5]!=='out');
+ document.getElementById('rows').innerHTML=f.rooms.map(r=>`<tr><td><span class="sw" style="background:${C[r[5]]}"></span>${esc(r[0])}</td><td class="n">${fd(r[3])} × ${fd(r[4])}</td><td class="n">${fmt(area(r))}</td></tr>`).join('');
+ document.getElementById('tot').textContent=fmt(ins.reduce((s,r)=>s+area(r),0))+' m²'+(fi===1?' + terasa':'');
+}
+const ptabs=[...document.querySelectorAll('#ptabs .tab')];
+function setPlan(fi){ptabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==fi));plan(fi)}
+ptabs.forEach(b=>b.addEventListener('click',()=>setPlan(+b.dataset.f)));
+setPlan(0);
+
+// ---------- 3D ----------
+const box=document.getElementById('viewer');
+if(!window.THREE){document.getElementById('load').textContent='3D model se nije učitao. Osvježi stranicu.';}
+else{
+ const T=THREE,LV=[0,3,6],WH=[3,3,1.6];
+ const sc=new T.Scene();
+ const cam=new T.PerspectiveCamera(40,1,0.1,500);
+ const ren=new T.WebGLRenderer({antialias:true,alpha:true});
+ ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+ box.insertBefore(ren.domElement,box.firstChild);document.getElementById('load').remove();
+ const ctl=new T.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.49;ctl.minDistance=8;ctl.maxDistance=90;
+ sc.add(new T.HemisphereLight(0xeaf3ff,0x7a7a62,0.6));
+ const sun=new T.DirectionalLight(0xfff1dc,0.9);sun.position.set(30,40,35);sun.castShadow=true;
+ Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35,far:120});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.03;sun.target.position.set(8,0,-2);sc.add(sun,sun.target);
+ const M=(c,o={})=>new T.MeshLambertMaterial(Object.assign({color:c},o));
+ // kamen tekstura
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+ g.fillStyle='#8f877b';g.fillRect(0,0,256,256);let rs=7;const rnd=()=>(rs=(rs*9301+49297)%233280)/233280;
+ for(let y=0;y<256;y+=28){let x=-rnd()*40;while(x<256){const w=30+rnd()*40;const v=150+rnd()*45|0;g.fillStyle=`rgb(${v},${v-8|0},${v-20|0})`;g.fillRect(x+2,y+2,w-3,24);x+=w}}
+ const stTex=new T.CanvasTexture(cv);stTex.wrapS=stTex.wrapT=T.RepeatWrapping;
+ const stone=()=>{const t=stTex.clone();t.needsUpdate=true;return new T.MeshLambertMaterial({map:t})};
+ const mPl=M(0xf2eee6),mRoof=M(0x9c4a2c,{side:T.DoubleSide,flatShading:true}),mWood=M(0x7a4f2e),mGlass=M(0x2d3c47),mShut=M(0x56664a),mSlab=M(0xd8d3ca);
+ // pomoćnik: plan (x,y) -> svijet (x, h, -y)
+ const B=(w,h,d,m,x,y,z,sh=true)=>{const me=new T.Mesh(new T.BoxGeometry(w,h,d),m);me.position.set(x,y,z);me.castShadow=sh;me.receiveShadow=true;return me};
+ const R=(m,x0,y0,x1,y1,h0,h1)=>B(x1-x0,h1-h0,y1-y0,m,(x0+x1)/2,(h0+h1)/2,-(y0+y1)/2);
+ // teren
+ const grass=new T.Mesh(new T.PlaneGeometry(25,40),M(0x6d8a45));grass.rotation.x=-Math.PI/2;grass.position.set(8,0,-6);grass.receiveShadow=true;sc.add(grass);
+ const far=new T.Mesh(new T.PlaneGeometry(300,300),M(0x8a9a6c));far.rotation.x=-Math.PI/2;far.position.set(8,-0.02,-6);sc.add(far);
+ sc.add(R(M(0x8b8f93),-30,-17,50,-14,-0.01,0.02));// put
+ sc.add(R(M(0xcfc6b4),0,-14,6,0,0,0.03));sc.add(R(M(0xcfc6b4),6.5,-14,8.1,0,0,0.03));
+ const pave=M(0xd9d2c4);sc.add(R(pave,13.6,-9.5,20.2,9.5,0,0.05));
+ sc.add(R(M(0x3f9cc2),15,0.5,19,8.5,0.05,0.07));
+ // ograda placa
+ const fen=M(0x6b5a48);for(const[a,b,c,d]of[[-4.5,-14,20.5,-13.9],[-4.5,25.9,20.5,26],[-4.5,-14,-4.4,26],[20.4,-14,20.5,26]])sc.add(R(fen,a,b,c,d,0,0.9));
+ // drveće
+ for(const[x,y,s]of[[-1.5,15,1.3],[4,20,1.6],[12,18,1.2],[17,22,1.5],[-2,-9,1.1],[18,14,1.0]]){sc.add(R(mWood,x-0.15,y-0.15,x+0.15,y+0.15,0,2*s));const t=new T.Mesh(new T.SphereGeometry(1.6*s,12,10),M(0x5d7d3e));t.position.set(x,2.6*s,-y);t.castShadow=true;sc.add(t)}
+ // ljetnja kuhinja
+ const lk=new T.Group();lk.add(R(stone(),14.2,-8.8,18.2,-8.1,0.05,0.95));
+ for(const[x,y]of[[14,-9.2],[19.3,-9.2],[14,-5.2],[19.3,-5.2]])lk.add(R(mWood,x-0.12,y-0.12,x+0.12,y+0.12,0.05,2.6));
+ const lr=new T.Mesh(new T.CylinderGeometry(0.01,3.9,1,4,1),mRoof);lr.rotation.y=Math.PI/4;lr.scale.set(1.0,1,0.75);lr.position.set(16.65,3.1,7.2);lr.castShadow=true;lk.add(lr);sc.add(lk);
+ // kuća
+ const ext=[0,1,2].map(()=>new T.Group()),cut=[0,1,2].map(()=>new T.Group());
+ const WIN=[
+  [['S',0.6,5.4,0,2.5,'gar'],['S',6.8,7.8,0,2.3,'door'],['S',9.2,11.4,0.9,1.4,'w'],['E',1.5,3.5,0.9,1.4,'w'],['E',6,7,1.6,0.6,'w'],['N',4.2,5.4,1.6,0.6,'w'],['W',6.8,8.2,1.5,0.8,'w']],
+  [['S',0.6,5.8,0,2.5,'g'],['S',6.8,11.4,0,2.5,'g'],['W',1.5,3.8,0.9,1.5,'s'],['E',1.2,3.6,0.9,1.5,'s'],['N',0.8,2.8,0.9,1.4,'s'],['N',9.4,11.2,1.1,1.1,'s'],['E',6.4,8.2,1.1,1.1,'s']],
+  []];
+ for(let i=0;i<3;i++){
+  const L=LV[i],H=WH[i],wm=i===0?stone():mPl,e=ext[i],t=0.3;
+  e.add(R(wm,0,0,12,t,L,L+H),R(wm,0,9-t,12,9,L,L+H),R(wm,0,t,t,9-t,L,L+H),R(wm,12-t,t,12,9-t,L,L+H));
+  if(i>0)e.add(R(mSlab,-0.05,-0.05,12.05,9.05,L-0.25,L));
+  for(const[s,a,b,sill,h,k]of WIN[i]){
+   const m=k==='gar'||k==='door'?mWood:mGlass,o=0.06,y0=L+sill,y1=y0+h;
+   if(s==='S')e.add(R(m,a,-o,b,0.02,y0,y1));if(s==='N')e.add(R(m,a,8.98,b,9+o,y0,y1));
+   if(s==='E')e.add(R(m,12-0.02,a,12+o,b,y0,y1));if(s==='W')e.add(R(m,-o,a,0.02,b,y0,y1));
+   if(k==='s'){const w=(b-a)/2;
+    if(s==='N')e.add(R(mShut,a-w,9,a,9.08,y0,y1),R(mShut,b,9,b+w,9.08,y0,y1));
+    if(s==='E')e.add(R(mShut,12,a-w,12.08,a,y0,y1),R(mShut,12,b,12.08,b+w,y0,y1));
+    if(s==='W')e.add(R(mShut,-0.08,a-w,0,a,y0,y1),R(mShut,-0.08,b,0,b+w,y0,y1))}
+  }
+  // presjek: podovi soba, niski zidovi, natpisi
+  const c=cut[i];c.add(R(mSlab,0,0,12,9,L-0.25,L));
+  for(const r of F[i].rooms){const[n,x,y,w,h,k]=r;if(k==='out')continue;
+   c.add(R(M(C[k]),x+0.06,y+0.06,x+w-0.06,y+h-0.06,L,L+0.03));
+   const wl=M(0xf7f5f0),hh=L+1.1;
+   c.add(R(wl,x-0.06,y-0.06,x+w+0.06,y+0.06,L,hh),R(wl,x-0.06,y+h-0.06,x+w+0.06,y+h+0.06,L,hh),R(wl,x-0.06,y,x+0.06,y+h,L,hh),R(wl,x+w-0.06,y,x+w+0.06,y+h,L,hh));
+   if(k==='st')for(let s=0;s<8;s++)c.add(R(M(0xbab2a5),x+0.15,y+0.2+s*0.4,x+w-0.15,y+0.55+s*0.4,L,L+0.1+s*0.12));
+   if(w*h>2){const cc=document.createElement('canvas');cc.width=512;cc.height=160;const q=cc.getContext('2d');
+    q.fillStyle='rgba(255,255,255,.92)';q.beginPath();q.roundRect?q.roundRect(6,6,500,148,30):q.rect(6,6,500,148);q.fill();
+    q.fillStyle='#1c1b19';q.textAlign='center';q.font='700 54px "Hanken Grotesk",sans-serif';q.fillText(n.replace(/ \(.*\)/,''),256,72);
+    q.fillStyle='#b4532a';q.font='500 44px "Hanken Grotesk",sans-serif';q.fillText(fmt(area(r))+' m²',256,128);
+    const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cc),depthTest:false}));const s=Math.min(2.6,w*0.8);sp.scale.set(s,s*0.31,1);sp.position.set(x+w/2,L+1.9,-(y+h/2));sp.renderOrder=5;c.add(sp)}
+  }
+  c.add(R(wm,0,0,12,0.3,L,L+1.1),R(wm,0,8.7,12,9,L,L+1.1),R(wm,0,0.3,0.3,8.7,L,L+1.1),R(wm,11.7,0.3,12,8.7,L,L+1.1));
+  sc.add(e,c);
+ }
+ // krov na četiri vode
+ const rf=new T.Group(),e0=7.6,ov=0.6,x0=-ov,x1=12+ov,y0=-ov,y1=9+ov,hw=(y1-y0)/2,rh=e0+hw*Math.tan(35*Math.PI/180),ry=(y0+y1)/2,ra=x0+hw,rb=x1-hw;
+ const P=(x,h,y)=>[x,h,-y],tri=[
+  P(x0,e0,y0),P(x1,e0,y0),P(rb,rh,ry), P(x0,e0,y0),P(rb,rh,ry),P(ra,rh,ry),
+  P(x1,e0,y1),P(x0,e0,y1),P(ra,rh,ry), P(x1,e0,y1),P(ra,rh,ry),P(rb,rh,ry),
+  P(x0,e0,y1),P(x0,e0,y0),P(ra,rh,ry), P(x1,e0,y0),P(x1,e0,y1),P(rb,rh,ry)].flat();
+ const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(tri,3));rg.computeVertexNormals();
+ const roof=new T.Mesh(rg,mRoof);roof.castShadow=true;rf.add(roof);
+ rf.add(R(M(0x5a4636),x0,y0,x1,y1,e0-0.12,e0));
+ const sl=35*Math.PI/180;
+ for(const[x,y,side]of[[2.1,1.6,1],[6.6,1.6,1],[10.2,1.6,1],[4.5,7.4,-1],[10.2,7.4,-1]]){const d=side>0?y-y0:y1-y,h=e0+d*Math.tan(sl)+0.04;
+  const w=B(1.1,0.06,1.4,mGlass,x,h,-y,false);w.rotation.x=side*sl;rf.add(w)}
+ sc.add(rf);
+ // terasa, stubovi, stepenice
+ const ter=new T.Group();ter.add(R(mWood,0,-3.5,12,0,2.75,3));
+ for(const x of[0.25,6,11.75])ter.add(R(stone(),x-0.2,-3.5,x+0.2,-3.1,0,2.75));
+ const rail=M(0x6e4628);ter.add(R(rail,0,-3.5,12,-3.42,3.95,4.05),R(rail,0,-3.5,0.08,0,3.95,4.05),R(rail,11.92,-2.2,12,0,3.95,4.05));
+ for(let x=0;x<=12;x+=1)ter.add(R(rail,x,-3.5,x+0.07,-3.43,3,4));
+ for(let s=0;s<17;s++){const xa=12+s*0.29;ter.add(R(stone(),xa,-3.5,xa+0.29,-2.3,0,3-(s+1)*3/18))}
+ sc.add(ter);
+ // prikazi
+ const vt=[...document.querySelectorAll('.viewer .tab')];
+ function view(v){vt.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+  for(let i=0;i<3;i++){ext[i].visible=v<0||i<v;cut[i].visible=i===v}
+  rf.visible=v<0;ter.visible=v!==0;
+  if(v>=0){setPlan(v);cam.position.set(6+9,LV[v]+17,-4.5+14)}else cam.position.set(30,16,20);
+  ctl.target.set(6,v<0?3.5:LV[v],-4.5);ctl.update()}
+ vt.forEach(b=>b.addEventListener('click',()=>view(+b.dataset.v)));
+ view(-1);
+ function size(){const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?52:40;cam.updateProjectionMatrix()}
+ const ro=new ResizeObserver(size);ro.observe(box);size();
+ (function loop(){ctl.update();ren.render(sc,cam);requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>
