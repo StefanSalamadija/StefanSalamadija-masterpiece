@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Grain vs Bale – Ultramax – LinkedIn karusel</title>
+<style>
+  :root {
+    --surface: #0d1b2a;
+    --surface-2: #13263a;
+    --line: #24405c;
+    --text: #eef3f8;
+    --text-2: #9fb3c8;
+    --series-1: #338ced;   /* rasuti teret */
+    --series-2: #e76624;   /* vreće */
+    --accent: #f2c14e;
+    --bad: #eb6263;
+    --good: #0aac23;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: Inter, "DejaVu Sans", sans-serif; color: var(--text); }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: radial-gradient(1200px 700px at 85% -10%, #1b3a5a 0%, var(--surface) 60%);
+    padding: 90px 84px 120px; display: flex; flex-direction: column;
+    page-break-after: always;
+  }
+  .kicker { font-size: 26px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 92px; line-height: 1.02; font-weight: 800; letter-spacing: -.02em; margin-top: 28px; }
+  h2 { font-size: 62px; line-height: 1.08; font-weight: 800; letter-spacing: -.015em; margin-top: 18px; }
+  p.lead { font-size: 36px; line-height: 1.4; color: var(--text-2); margin-top: 34px; }
+  .footer {
+    position: absolute; left: 84px; right: 84px; bottom: 48px;
+    display: flex; justify-content: space-between; font-size: 24px; color: var(--text-2);
+    border-top: 2px solid var(--line); padding-top: 22px;
+  }
+  .num { color: var(--accent); font-weight: 700; }
+  .card { background: var(--surface-2); border: 2px solid var(--line); border-radius: 22px; padding: 34px 38px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  ul.list { list-style: none; margin-top: 40px; display: flex; flex-direction: column; gap: 24px; }
+  ul.list li { font-size: 33px; line-height: 1.32; display: flex; gap: 22px; align-items: flex-start; }
+  ul.list li .ic { flex: 0 0 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 30px; }
+  ul.list li small { display: block; color: var(--text-2); font-size: 26px; margin-top: 4px; }
+  .ic.bad { background: rgba(235,98,99,.16); color: var(--bad); border: 2px solid var(--bad); }
+  .ic.ok { background: rgba(10,172,35,.14); color: #3fd257; border: 2px solid #3fd257; }
+  .ic.tip { background: rgba(242,193,78,.14); color: var(--accent); border: 2px solid var(--accent); }
+  .formula { font-family: "DejaVu Sans Mono", monospace; font-size: 38px; line-height: 1.5; color: var(--text); }
+  .formula b { color: var(--accent); }
+  .muted { color: var(--text-2); }
+  .tag { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 24px; font-weight: 700; }
+  svg text { font-family: Inter, "DejaVu Sans", sans-serif; }
+  .swipe { position: absolute; right: 84px; bottom: 120px; font-size: 30px; color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="slide">
+  <div class="kicker">Ultramax · Bulk carrier · Praksa sa broda</div>
+  <h1>Grain ili Bale?<br>Koliko tereta <span style="color:var(--accent)">stvarno</span> stane.</h1>
+  <p class="lead">Krcamo kombinaciju: dio rasutog, dio u vrećama. Isti brod, ista skladišta – a dva potpuno različita računa.</p>
+  <svg viewBox="0 0 912 360" width="912" height="360" style="margin-top:60px">
+    <!-- simple hull silhouette with 5 holds -->
+    <path d="M20 170 L860 170 L900 120 L900 230 Q880 300 800 310 L80 310 Q30 300 20 250 Z" fill="#1b3350" stroke="#2f5375" stroke-width="3"/>
+    <rect x="780" y="70" width="90" height="100" rx="6" fill="#24405c"/>
+    <rect x="800" y="40" width="50" height="30" rx="4" fill="#2f5375"/>
+    <g>
+      <rect x="70"  y="135" width="120" height="35" rx="5" fill="var(--series-2)"/>
+      <rect x="210" y="135" width="130" height="35" rx="5" fill="var(--series-1)"/>
+      <rect x="360" y="135" width="130" height="35" rx="5" fill="var(--series-1)"/>
+      <rect x="510" y="135" width="130" height="35" rx="5" fill="var(--series-1)"/>
+      <rect x="660" y="135" width="110" height="35" rx="5" fill="var(--series-2)"/>
+    </g>
+    <g font-size="24" font-weight="700" fill="#0d1b2a" text-anchor="middle">
+      <text x="130" y="160">H5</text><text x="275" y="160">H4</text><text x="425" y="160">H3</text><text x="575" y="160">H2</text><text x="715" y="160">H1</text>
+    </g>
+    <g font-size="26" fill="var(--text-2)">
+      <rect x="20" y="10" width="22" height="22" rx="4" fill="var(--series-1)"/><text x="54" y="30">Rasuti teret → GRAIN kapacitet</text>
+      <rect x="20" y="50" width="22" height="22" rx="4" fill="var(--series-2)"/><text x="54" y="70">Vreće → BALE kapacitet</text>
+    </g>
+  </svg>
+  <div class="swipe">Prevuci →</div>
+  <div class="footer"><span>Grain &amp; Bale kapacitet</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2. DEFINITIONS -->
+<section class="slide">
+  <div class="kicker">Osnova</div>
+  <h2>Grain i bale nisu isti kubici</h2>
+  <svg viewBox="60 0 960 780" width="800" height="650" style="margin-top:10px; align-self:center">
+    <!-- hull outline -->
+    <path d="M150 1000 L150 400 L930 400 L930 1000 Z" transform="translate(0,-330)" fill="none"/>
+    <g transform="translate(0,-290)">
+      <!-- double bottom / tanks shading -->
+      <polygon points="190,880 330,1000 190,1000" fill="#1b3350"/>
+      <polygon points="890,880 750,1000 890,1000" fill="#1b3350"/>
+      <polygon points="190,560 380,430 190,430" fill="#1b3350"/>
+      <polygon points="890,560 700,430 890,430" fill="#1b3350"/>
+      <rect x="190" y="1000" width="700" height="34" fill="#1b3350"/>
+      <!-- GRAIN volume -->
+      <polygon points="330,1000 750,1000 890,880 890,560 700,430 700,360 380,360 380,430 190,560 190,880"
+               fill="var(--series-1)" fill-opacity=".38" stroke="var(--series-1)" stroke-width="4"/>
+      <!-- side frames -->
+      <g stroke="#cfe0f2" stroke-width="5" stroke-linecap="round">
+        <line x1="190" y1="590" x2="216" y2="590"/><line x1="190" y1="630" x2="216" y2="630"/><line x1="190" y1="670" x2="216" y2="670"/>
+        <line x1="190" y1="710" x2="216" y2="710"/><line x1="190" y1="750" x2="216" y2="750"/><line x1="190" y1="790" x2="216" y2="790"/><line x1="190" y1="830" x2="216" y2="830"/>
+        <line x1="864" y1="590" x2="890" y2="590"/><line x1="864" y1="630" x2="890" y2="630"/><line x1="864" y1="670" x2="890" y2="670"/>
+        <line x1="864" y1="710" x2="890" y2="710"/><line x1="864" y1="750" x2="890" y2="750"/><line x1="864" y1="790" x2="890" y2="790"/><line x1="864" y1="830" x2="890" y2="830"/>
+      </g>
+      <!-- BALE line -->
+      <polygon points="336,990 744,990 862,890 862,572 692,456 692,372 388,372 388,456 218,572 218,890"
+               fill="none" stroke="var(--series-2)" stroke-width="5" stroke-dasharray="16 10"/>
+      <!-- hatch cover -->
+      <rect x="370" y="340" width="340" height="20" rx="4" fill="#5d7a96"/>
+      <!-- labels -->
+      <g font-size="26" fill="var(--text)" font-weight="700">
+        <text x="540" y="800" text-anchor="middle" font-size="34">SKLADIŠTE</text>
+        <text x="540" y="840" text-anchor="middle" font-size="24" fill="var(--text-2)" font-weight="500">(poprečni presjek)</text>
+      </g>
+      <g font-size="22" fill="var(--text-2)">
+        <text x="198" y="462">topside tank</text>
+        <text x="760" y="462">topside tank</text>
+        <text x="196" y="1065">uzvojni (hopper) tank</text>
+        <text x="540" y="1065" text-anchor="middle">dvodno</text>
+        <text x="720" y="355">← poklopac + pražnica</text>
+      </g>
+      <!-- callouts -->
+      <line x1="160" y1="710" x2="190" y2="710" stroke="var(--text-2)" stroke-width="2"/>
+      <text x="70" y="700" font-size="24" fill="var(--text)" font-weight="700">rebra</text>
+      <text x="70" y="728" font-size="20" fill="var(--text-2)">(frames)</text>
+    </g>
+  </svg>
+  <div class="grid2" style="margin-top:6px">
+    <div class="card" style="border-color:var(--series-1)">
+      <div style="font-size:34px;font-weight:800;color:#7db8f5">■ GRAIN</div>
+      <div style="font-size:27px;line-height:1.38;margin-top:12px">Zapremina do same oplate – <b>uključuje prostor između rebara</b> i pražnicu. Rasuti teret se „uvuče“ svuda.</div>
+    </div>
+    <div class="card" style="border-color:var(--series-2)">
+      <div style="font-size:34px;font-weight:800;color:#f39a6b">┅ BALE</div>
+      <div style="font-size:27px;line-height:1.38;margin-top:12px">Zapremina do unutrašnje ivice rebara / letvi (battens). Vreće i bale <b>ne mogu</b> u prostor između rebara.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Grain ≥ Bale · na Ultramaxu bale ≈ 96–98 % od grain</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3. FORMULA -->
+<section class="slide">
+  <div class="kicker">Kako se računa</div>
+  <h2>Jedna formula, tri zamke</h2>
+  <div class="card" style="margin-top:44px">
+    <div class="formula">Teret [t] = <b>V</b> × (1 − <b>BS</b>) ÷ <b>SF</b></div>
+    <div style="font-size:27px;line-height:1.5;margin-top:22px" class="muted">
+      <b style="color:var(--text)">V</b> – grain (rasuto) ili bale (vreće) kapacitet skladišta, m³<br>
+      <b style="color:var(--text)">BS</b> – broken stowage (izgubljeni prostor): rasuto ≈ 0 %, vreće obično 5–15 %<br>
+      <b style="color:var(--text)">SF</b> – stowage factor tereta, m³/t
+    </div>
+  </div>
+  <div class="card" style="margin-top:26px">
+    <div class="formula" style="font-size:34px">Intake = <b>min</b>( DWT za teret , Σ V÷SF )</div>
+    <div style="font-size:27px;line-height:1.5;margin-top:14px" class="muted">Brod se ili „napuni“ (cube out) ili „potopi“ do teretne linije (weight out). Nikad oboje slučajno.</div>
+  </div>
+  <ul class="list" style="margin-top:34px; gap:18px">
+    <li><span class="ic tip">1</span><span>Jedinice: <b>1 m³/t = 35,88 ft³/LT</b>. Ponuda u ft³, plan u m³ – klasična greška.</span></li>
+    <li><span class="ic tip">2</span><span>Pitaj da li je SF za vreće dat <b>sa ili bez</b> broken stowage – inače ga oduzmeš dvaput.</span></li>
+    <li><span class="ic tip">3</span><span>„DWT za teret“ = DWT − bunker − voda − konstanta − balast na dolasku.</span></li>
+  </ul>
+  <div class="footer"><span>Grain &amp; Bale kapacitet</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4. CHART: intake vs SF -->
+<section class="slide">
+  <div class="kicker">Grafikon</div>
+  <h2>Kad brod „cube-a“, a kad „weigh-a“</h2>
+  <p class="lead" style="font-size:30px;margin-top:18px">Primjer Ultramaxa: 61&nbsp;000&nbsp;t za teret, grain 80&nbsp;000&nbsp;m³, bale 77&nbsp;600&nbsp;m³ (vreće −10 % BS).</p>
+  <svg id="chart1" viewBox="0 0 912 760" width="912" height="760" style="margin-top:24px"></svg>
+  <div style="font-size:26px;line-height:1.45" class="muted">Lijevo od prelomne tačke ograničava <b style="color:var(--text)">nosivost</b>, desno <b style="color:var(--text)">zapremina</b>. Pšenica (~1,30) je skoro „full &amp; down“ – vreće riže (~1,45) ostave ~13 000 t nosivosti neiskorišćeno.</div>
+  <div class="footer"><span>Ilustrativni brojevi – koristi svoj Capacity plan</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5. CHART: hold plan -->
+<section class="slide">
+  <div class="kicker">Primjer kombinacije</div>
+  <h2>Rasuto u sredini, vreće u krajnjim skladištima</h2>
+  <svg id="chart2" viewBox="0 0 912 640" width="912" height="640" style="margin-top:30px"></svg>
+  <div class="card" style="margin-top:18px;font-size:26px;line-height:1.5">
+    <div><span class="num">H2–H4</span> pšenica rasuto: 3 × 16 500 m³ ÷ 1,30 = <b>38 077 t</b></div>
+    <div><span class="num">H1+H5</span> riža u vrećama: (13 580 + 16 000) × 0,90 ÷ 1,45 = <b>18&nbsp;360&nbsp;t</b></div>
+    <div style="margin-top:8px">Ukupno <b style="color:var(--accent)">56 437 t</b> – ispod 61 000 t, dakle <b>zapremina</b> je limit.</div>
+  </div>
+  <div class="footer"><span>Ilustrativni brojevi – koristi svoj Capacity plan</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6. GRAIN CODE -->
+<section class="slide">
+  <div class="kicker">Stabilitet · IMO Grain Code</div>
+  <h2>Kubici nisu kraj računa</h2>
+  <p class="lead" style="font-size:31px;margin-top:22px">Žito se pomjera. Za svako skladište iz Grain Loading Booklet-a uzimaš <b style="color:var(--text)">volumetrijski moment nagiba (VHM)</b> – i to različit za puno-trimovano, puno-netrimovano i djelimično puno skladište.</p>
+  <div class="card" style="margin-top:30px">
+    <div class="formula" style="font-size:32px">HM [t·m] = Σ VHM ÷ SF<br>λ₀ = HM ÷ Δ &nbsp;&nbsp; λ₄₀ = 0,8 × λ₀</div>
+  </div>
+  <div class="grid2" style="margin-top:26px">
+    <div class="card"><div style="font-size:52px;font-weight:800;color:var(--accent)">≤ 12°</div><div style="font-size:25px;line-height:1.4" class="muted">nagib od pomjeranja žita (noviji brodovi: ili do uranjanja ivice palube, šta je manje)</div></div>
+    <div class="card"><div style="font-size:52px;font-weight:800;color:var(--accent)">≥ 0,075</div><div style="font-size:25px;line-height:1.4" class="muted">m·rad rezidualne površine između krivih poluga</div></div>
+    <div class="card"><div style="font-size:52px;font-weight:800;color:var(--accent)">≥ 0,30 m</div><div style="font-size:25px;line-height:1.4" class="muted">početni GM korigovan za slobodne površine</div></div>
+    <div class="card"><div style="font-size:52px;font-weight:800;color:var(--accent)">DoA</div><div style="font-size:25px;line-height:1.4" class="muted">Document of Authorization na brodu – bez njega nema krcanja žita</div></div>
+  </div>
+  <div class="footer"><span>SOLAS VI · International Grain Code</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7. NEVER -->
+<section class="slide">
+  <div class="kicker" style="color:var(--bad)">Nikako</div>
+  <h2>Šta ne smije da se desi</h2>
+  <ul class="list">
+    <li><span class="ic bad">✕</span><span>Vreće računati po grain kapacitetu<small>„Fali“ vam 2–4 % prostora + broken stowage – teret ostaje na keju.</small></span></li>
+    <li><span class="ic bad">✕</span><span>Ostaviti djelimično puno skladište bez osiguranja<small>Slack hold = najveći moment nagiba. Ili puno, ili osigurano (vreće preko – overstowing, strapping/lashing, bundling).</small></span></li>
+    <li><span class="ic bad">✕</span><span>Krcati vreće po kiši ili mokre vreće<small>Jedna mokra tura = budjav teret i claim za cijelo skladište.</small></span></li>
+    <li><span class="ic bad">✕</span><span>Vreće direktno na čelik, bez dunnage-a i papira<small>Znoj (sweat) sa oplate i tank topa ide pravo u teret.</small></span></li>
+    <li><span class="ic bad">✕</span><span>Potpisati „clean“ mate's receipt sa pocijepanim vrećama<small>Upiši opasku. Svaka. Put.</small></span></li>
+    <li><span class="ic bad">✕</span><span>Preći dozvoljeno opterećenje tank topa (t/m²)<small>Visok stack vreća + viljuškar = koncentrisano opterećenje.</small></span></li>
+  </ul>
+  <div class="footer"><span>Grain &amp; Bale kapacitet</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8. MUST CHECK -->
+<section class="slide">
+  <div class="kicker" style="color:#3fd257">Obavezno</div>
+  <h2>Šta mora da se provjeri</h2>
+  <ul class="list">
+    <li><span class="ic ok">✓</span><span>Skladišta „grain clean“ + inspekcija prije krcanja<small>Bez rđe, ostataka prethodnog tereta, mirisa. Kaljuže pokrivene jutom.</small></span></li>
+    <li><span class="ic ok">✓</span><span>Nepropusnost poklopaca<small>Hose ili ultrazvučni test, gume, klinovi, drenaže pražnica.</small></span></li>
+    <li><span class="ic ok">✓</span><span>Stvarni SF od shipper-a + provjera nakon prvih tura<small>Izmjeri ulaž (ullage) do tereta i uporedi sa planom.</small></span></li>
+    <li><span class="ic ok">✓</span><span>Grain stability za odlazak, put i dolazak<small>Plus uzdužna čvrstoća, trim i gaz za svaku fazu krcanja.</small></span></li>
+    <li><span class="ic ok">✓</span><span>Brojanje vreća (tally) + draft survey za rasuto<small>Dvije metode, dvije B/L stavke – drži ih odvojeno.</small></span></li>
+    <li><span class="ic ok">✓</span><span>Plan ventilacije i fumigacija<small>Pravilo tačke rose; fumigacioni certifikat i gas-free prije otvaranja.</small></span></li>
+  </ul>
+  <div class="footer"><span>Grain &amp; Bale kapacitet</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9. TIPS -->
+<section class="slide">
+  <div class="kicker">Cake iz prakse</div>
+  <h2>Sitnice koje donose tone</h2>
+  <ul class="list">
+    <li><span class="ic tip">★</span><span>Vreće preko rasutog kao osiguranje<small>Separaciono platno + vreće preko rasutog, visine min. 1/16 širine slobodne površine ili 1,2 m (veće od dva) – priznato po Grain&nbsp;Code-u.</small></span></li>
+    <li><span class="ic tip">★</span><span>Jedno skladište ostavi za „top-up“<small>Završni tonaž i trim podešavaš na kraju, ne pogađaš na početku.</small></span></li>
+    <li><span class="ic tip">★</span><span>Trimuj puna skladišta do kraja<small>Puno-trimovano ima manji VHM od netrimovanog – direktno više GM rezerve.</small></span></li>
+    <li><span class="ic tip">★</span><span>Rasuto u sredinu, vreće na krajeve<small>Krajnja skladišta su uža i manja – gubitak bale prostora je tu najmanje bolan.</small></span></li>
+    <li><span class="ic tip">★</span><span>Unakrsno slaganje vreća + kanali za ventilaciju<small>Stabilan stack, manje pomjeranja, manje kondenzacije.</small></span></li>
+  </ul>
+  <div class="footer"><span>Grain &amp; Bale kapacitet</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10. OUTRO -->
+<section class="slide" style="justify-content:center">
+  <div class="kicker">Uskoro</div>
+  <h1 style="font-size:80px">Slike sa ovog krcanja stižu za par dana.</h1>
+  <p class="lead">Rasuto, vreće, separacija, osiguranje – kako to stvarno izgleda u skladištu jednog Ultramaxa.</p>
+  <div class="card" style="margin-top:60px;font-size:34px;line-height:1.45">
+    Koji je vaš najveći „cake“ kod kombinovanog tereta? <span style="color:var(--accent)">Pišite u komentarima ↓</span>
+  </div>
+  <div class="footer"><span>Grain &amp; Bale kapacitet</span><span>10 / 10</span></div>
+</section>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e); return e;
+}
+const fmt = n => Math.round(n).toLocaleString('sr-RS').replace(/[.\s]/g, '\u00a0');
+
+// ---------- Chart 1: intake vs SF ----------
+(function () {
+  const svg = document.getElementById('chart1');
+  const M = { l: 110, r: 30, t: 70, b: 90 }, W = 912, H = 760;
+  const x0 = 1.0, x1 = 2.0, y0 = 30000, y1 = 65000;
+  const X = v => M.l + (v - x0) / (x1 - x0) * (W - M.l - M.r);
+  const Y = v => H - M.b - (v - y0) / (y1 - y0) * (H - M.t - M.b);
+  const DWT = 61000, GRAIN = 80000, BALE = 77600 * 0.9;
+  // grid + y axis
+  for (let v = 30000; v <= 65000; v += 5000) {
+    el(svg, 'line', { x1: M.l, x2: W - M.r, y1: Y(v), y2: Y(v), stroke: '#24405c', 'stroke-width': 1 });
+    el(svg, 'text', { x: M.l - 14, y: Y(v) + 8, 'text-anchor': 'end', 'font-size': 22, fill: '#9fb3c8' }, (v / 1000) + 'k');
+  }
+  for (let v = 1.0; v <= 2.001; v += 0.2) {
+    el(svg, 'text', { x: X(v), y: H - M.b + 36, 'text-anchor': 'middle', 'font-size': 22, fill: '#9fb3c8' }, v.toFixed(1).replace('.', ','));
+  }
+  el(svg, 'text', { x: (M.l + W - M.r) / 2, y: H - 18, 'text-anchor': 'middle', 'font-size': 24, fill: '#9fb3c8' }, 'Stowage factor tereta (m³/t)');
+  el(svg, 'text', { x: M.l - 100, y: M.t - 30, 'font-size': 24, fill: '#9fb3c8' }, 'Teret (t)');
+  el(svg, 'line', { x1: M.l, x2: W - M.r, y1: H - M.b, y2: H - M.b, stroke: '#5d7a96', 'stroke-width': 2 });
+  // DWT reference
+  el(svg, 'line', { x1: M.l, x2: W - M.r, y1: Y(DWT), y2: Y(DWT), stroke: '#f2c14e', 'stroke-width': 2, 'stroke-dasharray': '8 8' });
+  el(svg, 'text', { x: W - M.r, y: Y(DWT) - 14, 'text-anchor': 'end', 'font-size': 22, fill: '#f2c14e', 'font-weight': 700 }, 'Limit nosivosti 61 000 t');
+  function series(V, color) {
+    let d = '';
+    for (let s = x0; s <= x1 + 1e-9; s += 0.01) {
+      const q = Math.min(DWT, V / s);
+      d += (d ? 'L' : 'M') + X(s).toFixed(1) + ' ' + Y(q).toFixed(1);
+    }
+    el(svg, 'path', { d, fill: 'none', stroke: color, 'stroke-width': 4, 'stroke-linejoin': 'round' });
+  }
+  series(GRAIN, '#338ced');
+  series(BALE, '#e76624');
+  // break-even markers
+  const beG = GRAIN / DWT, beB = BALE / DWT;
+  // points
+  function pt(sf, V, color, label, dy, anchor) {
+    const q = Math.min(DWT, V / sf);
+    el(svg, 'circle', { cx: X(sf), cy: Y(q), r: 10, fill: color, stroke: '#0d1b2a', 'stroke-width': 3 });
+    el(svg, 'text', { x: X(sf) + (anchor === 'end' ? -18 : 18), y: Y(q) + dy, 'text-anchor': anchor, 'font-size': 23, fill: '#eef3f8', 'font-weight': 700 }, label);
+  }
+  pt(1.30, GRAIN, '#338ced', 'Pšenica SF 1,30 → 61 000 t', -20, 'end');
+  pt(1.45, BALE, '#e76624', 'Riža u vrećama', 64, 'end');
+  el(svg, 'text', { x: X(1.45) - 18, y: Y(BALE / 1.45) + 94, 'text-anchor': 'end', 'font-size': 23, fill: '#eef3f8', 'font-weight': 700 }, 'SF 1,45 → ' + fmt(BALE / 1.45) + ' t');
+  // break-even ticks
+  [[beG, '#338ced'], [beB, '#e76624']].forEach(([s, c]) => {
+    el(svg, 'line', { x1: X(s), x2: X(s), y1: Y(DWT) + 8, y2: H - M.b, stroke: c, 'stroke-width': 1.5, 'stroke-dasharray': '3 6' });
+    el(svg, 'text', { x: X(s), y: H - M.b - 10, 'text-anchor': 'middle', 'font-size': 20, fill: '#eef3f8' }, s.toFixed(2).replace('.', ','));
+  });
+  // legend
+  el(svg, 'rect', { x: M.l, y: 6, width: 22, height: 22, rx: 4, fill: '#338ced' });
+  el(svg, 'text', { x: M.l + 32, y: 25, 'font-size': 23, fill: '#eef3f8' }, 'Rasuto (grain 80 000 m³)');
+  el(svg, 'rect', { x: M.l + 360, y: 6, width: 22, height: 22, rx: 4, fill: '#e76624' });
+  el(svg, 'text', { x: M.l + 392, y: 25, 'font-size': 23, fill: '#eef3f8' }, 'Vreće (bale −10 % BS)');
+})();
+
+// ---------- Chart 2: per-hold tonnage ----------
+(function () {
+  const svg = document.getElementById('chart2');
+  const holds = [
+    { h: 'H1', t: 13580 * 0.9 / 1.45, bags: true,  v: 'bale 13 580 m³' },
+    { h: 'H2', t: 16500 / 1.30,       bags: false, v: 'grain 16 500 m³' },
+    { h: 'H3', t: 16500 / 1.30,       bags: false, v: 'grain 16 500 m³' },
+    { h: 'H4', t: 16500 / 1.30,       bags: false, v: 'grain 16 500 m³' },
+    { h: 'H5', t: 16000 * 0.9 / 1.45, bags: true,  v: 'bale 16 000 m³' },
+  ];
+  const M = { l: 80, r: 20, t: 70, b: 110 }, W = 912, H = 640, max = 15000;
+  const bw = 120, gap = (W - M.l - M.r - bw * holds.length) / (holds.length - 1);
+  const Y = v => H - M.b - v / max * (H - M.t - M.b);
+  for (let v = 0; v <= max; v += 5000) {
+    el(svg, 'line', { x1: M.l, x2: W - M.r, y1: Y(v), y2: Y(v), stroke: '#24405c', 'stroke-width': 1 });
+    el(svg, 'text', { x: M.l - 12, y: Y(v) + 8, 'text-anchor': 'end', 'font-size': 22, fill: '#9fb3c8' }, (v / 1000) + 'k');
+  }
+  holds.forEach((d, i) => {
+    const x = M.l + i * (bw + gap), y = Y(d.t), h = Y(0) - y, c = d.bags ? '#e76624' : '#338ced';
+    el(svg, 'path', { d: `M${x} ${Y(0)} V${y + 4} Q${x} ${y} ${x + 4} ${y} H${x + bw - 4} Q${x + bw} ${y} ${x + bw} ${y + 4} V${Y(0)} Z`, fill: c });
+    el(svg, 'text', { x: x + bw / 2, y: y - 14, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#eef3f8' }, fmt(d.t) + ' t');
+    el(svg, 'text', { x: x + bw / 2, y: Y(0) + 38, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#eef3f8' }, d.h);
+    el(svg, 'text', { x: x + bw / 2, y: Y(0) + 70, 'text-anchor': 'middle', 'font-size': 18, fill: '#9fb3c8' }, d.v);
+  });
+  el(svg, 'line', { x1: M.l, x2: W - M.r, y1: Y(0), y2: Y(0), stroke: '#5d7a96', 'stroke-width': 2 });
+  el(svg, 'rect', { x: M.l, y: 8, width: 22, height: 22, rx: 4, fill: '#338ced' });
+  el(svg, 'text', { x: M.l + 32, y: 27, 'font-size': 23, fill: '#eef3f8' }, 'Pšenica rasuto (SF 1,30)');
+  el(svg, 'rect', { x: M.l + 360, y: 8, width: 22, height: 22, rx: 4, fill: '#e76624' });
+  el(svg, 'text', { x: M.l + 392, y: 27, 'font-size': 23, fill: '#eef3f8' }, 'Riža u vrećama (SF 1,45, BS 10 %)');
+})();
+</script>
+</body>
+</html>
