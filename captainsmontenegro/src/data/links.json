@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "name": "IMO — International Maritime Organization",
+      "descMe": "Konvencije SOLAS, STCW i MARPOL",
+      "descEn": "SOLAS, STCW and MARPOL conventions",
+      "url": "https://www.imo.org"
+    },
+    {
+      "name": "IFSMA",
+      "descMe": "Međunarodna federacija udruženja kapetana",
+      "descEn": "International Federation of Shipmasters' Associations",
+      "url": "https://www.ifsma.org"
+    },
+    {
+      "name": "ILO — MLC 2006",
+      "descMe": "Konvencija o radu pomoraca",
+      "descEn": "Maritime Labour Convention",
+      "url": "https://www.ilo.org"
+    },
+    {
+      "name": "Univerzitet Crne Gore — Fakultet za pomorstvo Kotor",
+      "descMe": "Pomorsko obrazovanje",
+      "descEn": "Maritime education",
+      "url": "https://www.ucg.ac.me"
+    },
+    {
+      "name": "Uprava pomorske sigurnosti i upravljanja lukama",
+      "descMe": "Ovlašćenja i sertifikati pomoraca",
+      "descEn": "Seafarers' certificates of competency",
+      "url": ""
+    }
+  ]
+}

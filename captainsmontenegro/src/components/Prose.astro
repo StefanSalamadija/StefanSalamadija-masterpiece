@@ -1,0 +1,5 @@
+---
+interface Props { html: string; class?: string }
+const { html, class: cls } = Astro.props;
+---
+<div class:list={['prose', cls]} set:html={html} />

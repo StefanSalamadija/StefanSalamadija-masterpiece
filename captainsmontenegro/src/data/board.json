@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "name": "",
+      "roleMe": "Predsjednik",
+      "roleEn": "President",
+      "photo": "",
+      "order": 1
+    },
+    {
+      "name": "",
+      "roleMe": "Potpredsjednik",
+      "roleEn": "Vice-president",
+      "photo": "",
+      "order": 2
+    },
+    {
+      "name": "",
+      "roleMe": "Sekretar",
+      "roleEn": "Secretary",
+      "photo": "",
+      "order": 3
+    }
+  ]
+}

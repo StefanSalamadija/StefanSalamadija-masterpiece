@@ -1,0 +1,42 @@
+{
+  "me": {
+    "title": "Udruženje pomorskih kapetana Crne Gore",
+    "intro": "Okupljamo kapetane i pomorske profesionalce s ciljem afirmacije crnogorskog pomorstva i boljeg položaja pomoraca, na moru i na kopnu.",
+    "body": ""
+  },
+  "en": {
+    "title": "Association of Master Mariners of Montenegro",
+    "intro": "We bring together masters and maritime professionals to promote Montenegrin seafaring and to improve the standing of seafarers, at sea and ashore.",
+    "body": ""
+  },
+  "goals": [
+    {
+      "icon": "flag",
+      "titleMe": "Afirmacija pomorstva",
+      "titleEn": "Promoting seafaring",
+      "textMe": "Podižemo svijest javnosti o značaju pomorstva za ekonomiju i identitet Crne Gore.",
+      "textEn": "Raising public awareness of seafaring's role in Montenegro's economy and identity."
+    },
+    {
+      "icon": "shield",
+      "titleMe": "Položaj pomoraca",
+      "titleEn": "Seafarers' rights",
+      "textMe": "Zalažemo se za bolje uslove rada, socijalnu i pravnu zaštitu pomoraca i njihovih porodica.",
+      "textEn": "Advocating better working conditions and social and legal protection for seafarers and their families."
+    },
+    {
+      "icon": "cap",
+      "titleMe": "Znanje i obrazovanje",
+      "titleEn": "Knowledge and training",
+      "textMe": "Prenosimo iskustvo mlađim kolegama i sarađujemo sa pomorskim školama i fakultetom.",
+      "textEn": "Passing experience on to younger colleagues and working with maritime schools and faculty."
+    },
+    {
+      "icon": "globe",
+      "titleMe": "Saradnja",
+      "titleEn": "Cooperation",
+      "textMe": "Gradimo partnerstva sa institucijama, kompanijama i srodnim udruženjima u regionu i svijetu.",
+      "textEn": "Building partnerships with institutions, companies and sister associations in the region and worldwide."
+    }
+  ]
+}

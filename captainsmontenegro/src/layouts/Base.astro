@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { altPath, otherLang, type Lang, type PageId } from '../i18n/routes';
 import { t } from '../i18n/ui';
+import { getSettings } from '../lib/data';
 
 export interface Props {
   lang: Lang;
@@ -19,7 +20,8 @@ export interface Props {
 }
 const { lang, title, description, path, alt, current, noindex = false } = Astro.props;
 const altHref = alt ?? altPath(path, otherLang(lang));
-const name = lang === 'me' ? 'Udruženje pomorskih kapetana Crne Gore' : 'Association of Master Mariners of Montenegro';
+const settings = getSettings();
+const name = lang === 'me' ? settings.nameMe : settings.nameEn;
 const fullTitle = title ? `${title} · ${name}` : name;
 ---
 <!doctype html>

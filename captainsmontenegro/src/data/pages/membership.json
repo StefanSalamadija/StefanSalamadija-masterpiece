@@ -1,0 +1,32 @@
+{
+  "me": {
+    "title": "Članstvo",
+    "intro": "Pridružite se kolegama.",
+    "body": "Članstvo je otvoreno za kapetane duge i obalne plovidbe, aktivne i u penziji, kao i za ostale pomorske profesionalce koji dijele ciljeve udruženja."
+  },
+  "en": {
+    "title": "Membership",
+    "intro": "Join your colleagues.",
+    "body": "Membership is open to masters in ocean-going and coastal trade, active and retired, and to other maritime professionals who share the Association's aims."
+  },
+  "steps": [
+    {
+      "titleMe": "Popunite pristupnicu",
+      "titleEn": "Fill in the form",
+      "textMe": "Online ili u PDF-u.",
+      "textEn": "Online or as a PDF."
+    },
+    {
+      "titleMe": "Javimo vam se",
+      "titleEn": "We get in touch",
+      "textMe": "Sekretar potvrđuje prijem i šalje detalje o članarini.",
+      "textEn": "The secretary confirms and sends membership fee details."
+    },
+    {
+      "titleMe": "Dobrodošli",
+      "titleEn": "Welcome aboard",
+      "textMe": "Pozivamo vas na sljedeći skup i u mrežu članova.",
+      "textEn": "You are invited to the next meeting and the members' network."
+    }
+  ]
+}

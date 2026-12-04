@@ -1,0 +1,25 @@
+{
+  "members": [
+    {
+      "name": "Kap. Marko Testović",
+      "roleMe": "Potpredsjednik",
+      "roleEn": "Vice-president",
+      "photo": "",
+      "order": 2
+    },
+    {
+      "name": "Kap. Ana Primjerović",
+      "roleMe": "Predsjednica",
+      "roleEn": "President",
+      "photo": "",
+      "order": 1
+    },
+    {
+      "name": "Kap. Petar Probić",
+      "roleMe": "Sekretar",
+      "roleEn": "Secretary",
+      "photo": "",
+      "order": 3
+    }
+  ]
+}
