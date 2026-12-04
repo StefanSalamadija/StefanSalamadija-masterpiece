@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroScene from '../components/HeroScene.astro';
+import Goals from '../components/Goals.astro';
+import NewsList from '../components/NewsList.astro';
+import Prose from '../components/Prose.astro';
+import { pathFor, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getPage, pageText } from '../lib/data';
+import { renderMd } from '../lib/markdown';
+import { newsFor } from '../lib/news';
+import { getAllNews } from '../lib/news-content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const home = getPage('home');
+const about = pageText(getPage('about'), lang);
+const membership = pageText(getPage('membership'), lang);
+const text = pageText(home, lang);
+const latest = newsFor(await getAllNews(), lang).slice(0, 3);
+---
+<Base lang={lang} title="" description={text.intro} path={pathFor('home', lang)} current="home">
+  <section class="hero">
+    <HeroScene />
+    <div class="in">
+      <div class="rule">{t(lang, 'brand.tag')}</div>
+      <h1>{text.title}</h1>
+      <p>{text.intro}</p>
+      <div class="btns">
+        <a class="btn gold" href={pathFor('membership', lang)}>{t(lang, 'cta.join')}</a>
+        <a class="btn ghost" href={pathFor('news', lang)}>{t(lang, 'cta.news')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="rule">{t(lang, 'nav.about')}</div>
+          <h2>{about.intro}</h2>
+        </div>
+        <div>
+          <Prose html={renderMd(about.body)} class="lead mute" />
+          <a class="more" href={pathFor('about', lang)}>{t(lang, 'news.readMore')} →</a>
+        </div>
+      </div>
+      <Goals lang={lang} goals={home.goals ?? []} />
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="band news-band">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <div class="rule">{lang === 'me' ? 'Vijesti i događaji' : 'News and events'}</div>
+            <h2>{lang === 'me' ? 'Iz rada udruženja' : 'From the Association'}</h2>
+          </div>
+          <a class="btn ghost" href={pathFor('news', lang)}>{t(lang, 'news.all')}</a>
+        </div>
+        <NewsList items={latest} lang={lang} />
+      </div>
+    </section>
+  )}
+
+  <section class="band dark">
+    <div class="wrap split">
+      <div>
+        <div class="rule">{t(lang, 'nav.membership')}</div>
+        <h2>{membership.intro}</h2>
+      </div>
+      <div>
+        <Prose html={renderMd(membership.body)} class="lead mute" />
+        <a class="btn gold" href={pathFor('membership', lang)}>{t(lang, 'cta.join')}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { position: relative; background: var(--navy); color: #f1ebdd; overflow: hidden; }
+  .in { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(72px, 11vw, 150px) max(5vw, 16px) clamp(170px, 20vw, 260px); }
+  .hero h1 { font-size: clamp(40px, 6.2vw, 76px); max-width: 14ch; }
+  .hero p { font-size: clamp(16px, 1.6vw, 19px); max-width: 52ch; color: #d4dbe5; margin: 22px 0 30px; }
+  .hero .btn.ghost { color: #f1ebdd; }
+  .more { display: inline-flex; min-height: 44px; align-items: center; color: var(--brass); font-weight: 600; text-decoration: none; }
+  .news-band { padding-top: 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
+  .dark :global(.prose) { margin-bottom: 20px; }
+  @media (max-width: 480px) { .in { padding-bottom: 210px; } }
+</style>

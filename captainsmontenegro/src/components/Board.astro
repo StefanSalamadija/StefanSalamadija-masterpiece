@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../i18n/routes';
+import { localize, type BoardMember } from '../lib/data';
+interface Props { lang: Lang; members: BoardMember[] }
+const { lang, members } = Astro.props;
+const initials = (name: string) => name.replace(/^kap\.\s*/i, '').split(/\s+/).map((p) => p[0]).slice(0, 2).join('');
+---
+{members.length > 0 && (
+  <section class="board-wrap">
+    <div class="rule">{lang === 'me' ? 'Uprava' : 'Board'}</div>
+    <h2>{lang === 'me' ? 'Uprava' : 'Board'}</h2>
+    <div class="board" data-board>
+      {members.map((m) => (
+        <div class="person" data-person>
+          {m.photo ? <img src={m.photo} alt="" loading="lazy" /> : <span class="ph" aria-hidden="true">{initials(m.name)}</span>}
+          <b>{m.name}</b>
+          <span class="role">{localize(m, lang, 'role')}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; margin-top: 28px; }
+  .person { border: 1px solid var(--line); border-radius: 6px; padding: 18px; background: var(--panel); display: flex; flex-direction: column; gap: 4px; }
+  .ph, img { width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--brass); margin-bottom: 10px; object-fit: cover; }
+  .ph { display: grid; place-items: center; color: var(--brass); font: 600 22px var(--serif); }
+  b { font-size: 15px; overflow-wrap: anywhere; }
+  .role { font-size: 13px; color: var(--mute); }
+</style>

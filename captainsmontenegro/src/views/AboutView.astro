@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import Goals from '../components/Goals.astro';
+import Board from '../components/Board.astro';
+import Documents from '../components/Documents.astro';
+import { pathFor, type Lang } from '../i18n/routes';
+import { getBoard, getDocuments, getPage, pageText } from '../lib/data';
+import { renderMd } from '../lib/markdown';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const text = pageText(getPage('about'), lang);
+const board = getBoard();
+const docs = getDocuments();
+---
+<Base lang={lang} title={text.title} description={text.intro} path={pathFor('about', lang)} current="about">
+  <section class="band">
+    <div class="wrap">
+      <header class="page-head">
+        <div class="rule">{text.title}</div>
+        <h1>{text.intro}</h1>
+      </header>
+      <Prose html={renderMd(text.body)} class="lead" />
+      <Goals lang={lang} goals={getPage('home').goals ?? []} />
+    </div>
+  </section>
+  {(board.length > 0 || docs.length > 0) && (
+    <section class="band dark">
+      <div class="wrap split">
+        <div><Board lang={lang} members={board} /></div>
+        <div><Documents lang={lang} items={docs} /></div>
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../i18n/routes';
+import { localize, type LinkItem } from '../lib/data';
+interface Props { lang: Lang; items: LinkItem[] }
+const { lang, items } = Astro.props;
+---
+{items.length > 0 && (
+  <div class="links" data-links>
+    {items.map((l) => (
+      <a href={l.url} rel="noopener">
+        <span><b>{l.name}</b><small>{localize(l, lang, 'desc')}</small></span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+)}
+<style>
+  a { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  a:hover b { color: var(--brass); }
+  b { font-weight: 600; display: block; overflow-wrap: anywhere; }
+  small { color: var(--mute); font-size: 14px; }
+  .arr { color: var(--brass); font-size: 20px; flex: none; }
+</style>

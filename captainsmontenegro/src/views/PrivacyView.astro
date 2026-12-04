@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { pathFor, type Lang } from '../i18n/routes';
+import { getPage, pageText } from '../lib/data';
+import { renderMd } from '../lib/markdown';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const text = pageText(getPage('privacy'), lang);
+---
+<Base lang={lang} title={text.title} description={text.intro} path={pathFor('privacy', lang)}>
+  <section class="band">
+    <div class="wrap">
+      <header class="page-head">
+        <div class="rule">{text.title}</div>
+        <h1>{text.intro}</h1>
+      </header>
+      <Prose html={renderMd(text.body)} />
+    </div>
+  </section>
+</Base>

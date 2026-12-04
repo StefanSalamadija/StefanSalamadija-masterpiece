@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../i18n/routes';
+import { localize, type DocItem } from '../lib/data';
+interface Props { lang: Lang; items: DocItem[] }
+const { lang, items } = Astro.props;
+---
+{items.length > 0 && (
+  <section>
+    <div class="rule">{lang === 'me' ? 'Dokumenti' : 'Documents'}</div>
+    <h2>{lang === 'me' ? 'Statut i akti' : 'Statute and bylaws'}</h2>
+    <ul class="docs" data-documents>
+      {items.map((d) => (
+        <li><a href={d.file}><span>{localize(d, lang, 'title')}</span><span class="kind">PDF</span></a></li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .docs { list-style: none; padding: 0; margin: 20px 0 0; }
+  a { display: flex; justify-content: space-between; gap: 12px; padding: 15px 0; min-height: 44px; border-bottom: 1px solid var(--line); text-decoration: none; }
+  a:hover span:first-child { color: var(--brass); }
+  .kind { color: var(--brass); font-size: 13px; font-weight: 700; white-space: nowrap; }
+</style>

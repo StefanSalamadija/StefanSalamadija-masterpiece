@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import LinksList from '../components/LinksList.astro';
+import { pathFor, type Lang } from '../i18n/routes';
+import { getLinks, getPage, pageText } from '../lib/data';
+import { renderMd } from '../lib/markdown';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const text = pageText(getPage('seafarers'), lang);
+---
+<Base lang={lang} title={text.title} description={text.intro} path={pathFor('seafarers', lang)} current="seafarers">
+  <section class="band">
+    <div class="wrap split">
+      <header>
+        <div class="rule">{text.title}</div>
+        <h1>{lang === 'me' ? 'Korisni linkovi i informacije' : 'Useful links and information'}</h1>
+        <p class="lead mute">{text.intro}</p>
+        {text.body && <Prose html={renderMd(text.body)} />}
+      </header>
+      <LinksList lang={lang} items={getLinks()} />
+    </div>
+  </section>
+</Base>
+<style>header .lead { margin-top: 18px; }</style>
