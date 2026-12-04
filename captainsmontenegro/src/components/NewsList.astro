@@ -1,0 +1,11 @@
+---
+import type { Lang } from '../i18n/routes';
+import type { NewsItem } from '../lib/news';
+import NewsCard from './NewsCard.astro';
+interface Props { items: NewsItem[]; lang: Lang }
+const { items, lang } = Astro.props;
+---
+<div class="news-grid">{items.map((item) => <NewsCard item={item} lang={lang} />)}</div>
+<style>
+  .news-grid { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+</style>

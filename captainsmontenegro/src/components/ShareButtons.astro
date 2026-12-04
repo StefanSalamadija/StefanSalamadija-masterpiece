@@ -1,0 +1,38 @@
+---
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang; url: string; title: string }
+const { lang, url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const links = [
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+  ['Viber', `viber://forward?text=${encodeURIComponent(`${title} ${url}`)}`],
+];
+---
+<div class="share" data-share>
+  <span class="mute">{t(lang, 'share.label')}:</span>
+  {links.map(([name, href]) => <a href={href} rel="noopener">{name}</a>)}
+  <button type="button" data-url={url} data-done={t(lang, 'share.copied')}>{t(lang, 'share.copy')}</button>
+  <span class="ok" role="status"></span>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-share]')) {
+    const btn = box.querySelector<HTMLButtonElement>('button')!;
+    const status = box.querySelector<HTMLElement>('.ok')!;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url!);
+        status.textContent = btn.dataset.done!;
+      } catch {
+        status.textContent = btn.dataset.url!;
+      }
+    });
+  }
+</script>
+<style>
+  .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+  a, button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font: 600 14px var(--sans); color: inherit; background: none; cursor: pointer; }
+  a:hover, button:hover { border-color: var(--brass); color: var(--brass); }
+  .ok { color: var(--brass); font-weight: 600; overflow-wrap: anywhere; }
+</style>

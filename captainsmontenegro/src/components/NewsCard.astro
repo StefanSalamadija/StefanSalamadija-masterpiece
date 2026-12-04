@@ -1,0 +1,33 @@
+---
+import { newsPath, type Lang } from '../i18n/routes';
+import { formatDate, newsText, type NewsItem } from '../lib/news';
+import Placeholder from './Placeholder.astro';
+interface Props { item: NewsItem; lang: Lang }
+const { item, lang } = Astro.props;
+const text = newsText(item, lang);
+const href = newsPath(item.slug, lang);
+---
+<article class="card">
+  <a class="img" href={href} tabindex="-1" aria-hidden="true">
+    {item.image ? <img src={item.image} alt="" loading="lazy" decoding="async" /> : <Placeholder />}
+  </a>
+  <div class="tx">
+    <time datetime={item.date}>{formatDate(item.date, lang)}</time>
+    <h3><a href={href}>{text.title}</a></h3>
+    <p>{text.summary}</p>
+  </div>
+</article>
+<style>
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .img { display: block; aspect-ratio: 16 / 9; background: var(--navy); }
+  .img img, .img :global(svg) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tx { padding: 20px 22px 24px; }
+  time { font-size: 13px; color: var(--brass); font-weight: 600; }
+  h3 { margin: 8px 0 10px; font-size: 23px; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  h3 a:hover { color: var(--brass); }
+  p { margin: 0; color: var(--mute); font-size: 15px; overflow-wrap: anywhere; }
+  .card:focus-within { outline: 2px solid var(--brass2); outline-offset: 2px; }
+  h3 a:focus-visible { outline: none; }
+</style>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsList from '../components/NewsList.astro';
+import Pagination from '../components/Pagination.astro';
+import { altPath, otherLang, pathFor, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import type { NewsItem } from '../lib/news';
+interface Props {
+  lang: Lang;
+  page: { data: NewsItem[]; currentPage: number; lastPage: number; url: { prev?: string; next?: string; current: string } };
+  otherLastPage: number;
+}
+const { lang, page, otherLastPage } = Astro.props;
+const path = page.url.current;
+const alt = page.currentPage <= Math.max(otherLastPage, 1) ? altPath(path, otherLang(lang)) : pathFor('news', otherLang(lang));
+const title = t(lang, 'nav.news');
+const description = lang === 'me' ? 'Vijesti i događaji iz rada udruženja.' : 'News and events from the Association.';
+---
+<Base lang={lang} title={page.currentPage > 1 ? `${title} (${page.currentPage})` : title} description={description} path={path} alt={alt} current="news">
+  <section class="band">
+    <div class="wrap">
+      <header class="page-head">
+        <div class="rule">{lang === 'me' ? 'Vijesti i događaji' : 'News and events'}</div>
+        <h1>{lang === 'me' ? 'Iz rada udruženja' : 'From the Association'}</h1>
+      </header>
+      {page.data.length > 0 ? <NewsList items={page.data} lang={lang} /> : <p class="lead mute">{t(lang, 'news.empty')}</p>}
+      <Pagination lang={lang} current={page.currentPage} last={page.lastPage} prev={page.url.prev} next={page.url.next} />
+    </div>
+  </section>
+</Base>

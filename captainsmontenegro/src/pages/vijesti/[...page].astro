@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro';
+import NewsIndexView from '../../views/NewsIndexView.astro';
+import { getAllNews } from '../../lib/news-content';
+import { newsFor } from '../../lib/news';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const all = await getAllNews();
+  const mine = newsFor(all, 'me');
+  const other = newsFor(all, 'me' === 'me' ? 'en' : 'me');
+  return paginate(mine, { pageSize: 12, props: { otherLastPage: Math.ceil(other.length / 12) } });
+}) satisfies GetStaticPaths;
+
+const { page, otherLastPage } = Astro.props;
+---
+<NewsIndexView lang="me" page={page} otherLastPage={otherLastPage} />
