@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import FormBase from './FormBase.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<FormBase lang={lang} kind="contact" id="contact">
+  <label>{t(lang, 'form.name')} *<input name="name" required autocomplete="name" /></label>
+  <label>{t(lang, 'form.email')} *<input name="email" type="email" required autocomplete="email" /></label>
+  <label class="full">{t(lang, 'form.message')} *<textarea name="message" required></textarea></label>
+</FormBase>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { pathFor, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getPage, getSettings, pageText } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const text = pageText(getPage('contact'), lang);
+const s = getSettings();
+const rows = [
+  [t(lang, 'contact.address'), s.address, ''],
+  ['E-mail', s.email, s.email ? `mailto:${s.email}` : ''],
+  [t(lang, 'contact.phone'), s.phone, s.phone ? `tel:${s.phone.replace(/[^+\d]/g, '')}` : ''],
+  ['Facebook', s.facebook ? 'Facebook' : '', s.facebook],
+  ['LinkedIn', s.linkedin ? 'LinkedIn' : '', s.linkedin],
+].filter(([, value]) => value.trim() !== '');
+---
+<Base lang={lang} title={text.title} description={text.intro} path={pathFor('contact', lang)} current="contact">
+  <section class="band dark">
+    <div class="wrap split">
+      <div>
+        <div class="rule">{text.title}</div>
+        <h1>{lang === 'me' ? 'Pišite nam' : 'Get in touch'}</h1>
+        <p class="lead mute">{text.intro}</p>
+        {rows.length > 0 && (
+          <dl>
+            {rows.map(([label, value, href]) => (
+              <><dt>{label}</dt><dd>{href ? <a href={href} rel={href.startsWith('http') ? 'noopener' : undefined}>{value}</a> : value}</dd></>
+            ))}
+          </dl>
+        )}
+      </div>
+      <ContactForm lang={lang} />
+    </div>
+  </section>
+</Base>
+<style>
+  .lead { margin-top: 18px; }
+  dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 24px; margin: 28px 0 0; }
+  dt { color: var(--on-dark-mute); font-size: 14px; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd a { color: var(--brass2); }
+</style>

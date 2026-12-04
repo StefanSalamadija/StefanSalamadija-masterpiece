@@ -1,0 +1,53 @@
+---
+import { pathFor, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getSettings } from '../lib/data';
+import type { FormKind } from '../scripts/forms';
+interface Props { lang: Lang; kind: FormKind; id: string }
+const { lang, kind, id } = Astro.props;
+const s = getSettings();
+const tail = s.email ? ` ${t(lang, 'form.writeTo')} ${s.email}.` : '';
+const msgs = {
+  'data-msg-ok': t(lang, kind === 'join' ? 'form.ok.join' : 'form.ok.contact'),
+  'data-msg-err': t(lang, 'form.err') + tail,
+  'data-msg-inactive': t(lang, 'form.inactive') + tail,
+  'data-msg-invalid': t(lang, kind === 'join' ? 'form.invalid' : 'form.invalid.contact'),
+  'data-msg-sending': t(lang, 'form.sending'),
+};
+---
+<form id={id} class="site-form" novalidate data-form data-kind={kind} data-key={s.web3formsKey} data-lang={lang} {...msgs}>
+  <slot />
+  <label class="chk full">
+    <input name="consent" type="checkbox" required />
+    <span>{t(lang, kind === 'join' ? 'form.consent.join' : 'form.consent.contact')} *</span>
+  </label>
+  <label class="hp" aria-hidden="true">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+  </label>
+  <div class="full actions">
+    <button class="btn gold" type="submit">{t(lang, kind === 'join' ? 'form.send.join' : 'form.send.contact')}</button>
+    <a href={pathFor('privacy', lang)}>{t(lang, 'form.privacy')}</a>
+  </div>
+  <div class="status full" role="status" hidden></div>
+</form>
+<script>
+  import { initForm } from '../scripts/forms';
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(initForm);
+</script>
+<style>
+  .site-form { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 3vw, 36px); display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: var(--ink); }
+  .site-form :global(.full) { grid-column: 1 / -1; }
+  @media (max-width: 600px) { .site-form { grid-template-columns: minmax(0, 1fr); } }
+  .site-form :global(label) { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  .site-form :global(input), .site-form :global(select), .site-form :global(textarea) { font: 16px var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); min-height: 48px; width: 100%; }
+  .site-form :global(textarea) { min-height: 120px; resize: vertical; }
+  .site-form :global(input:focus), .site-form :global(select:focus), .site-form :global(textarea:focus) { outline: 2px solid var(--brass); outline-offset: 0; }
+  .site-form :global([aria-invalid='true']) { border-color: #c0573e; box-shadow: 0 0 0 1px #c0573e; }
+  .chk { display: flex !important; gap: 10px; align-items: start; font-weight: 400 !important; }
+  .chk input { width: 22px !important; min-height: 22px !important; height: 22px; margin-top: 2px; accent-color: var(--brass); flex: none; padding: 0 !important; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .actions { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+  .actions a { font-size: 14px; color: var(--mute); min-height: 44px; display: inline-flex; align-items: center; }
+  .status { border-left: 3px solid var(--brass); background: color-mix(in srgb, var(--brass) 14%, transparent); padding: 14px 16px; border-radius: 4px; font-size: 15px; overflow-wrap: anywhere; }
+  .status[data-tone='err'] { border-left-color: #c0573e; background: color-mix(in srgb, #c0573e 12%, transparent); }
+</style>

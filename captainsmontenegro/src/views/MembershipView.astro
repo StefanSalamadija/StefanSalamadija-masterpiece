@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import JoinForm from '../components/JoinForm.astro';
+import { pathFor, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { getDocuments, getPage, localize, pageText } from '../lib/data';
+import { renderMd } from '../lib/markdown';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const doc = getPage('membership');
+const text = pageText(doc, lang);
+const pdf = getDocuments().find((d) => d.file.toLowerCase().includes('pristupnica'));
+---
+<Base lang={lang} title={text.title} description={text.intro} path={pathFor('membership', lang)} current="membership">
+  <section class="band dark">
+    <div class="wrap split">
+      <div>
+        <div class="rule">{text.title}</div>
+        <h1>{text.intro}</h1>
+        <Prose html={renderMd(text.body)} class="lead mute body" />
+        {doc.steps && doc.steps.length > 0 && (
+          <>
+            <h2 class="visually-hidden">{t(lang, 'membership.steps')}</h2>
+            <ol class="steps">
+              {doc.steps.map((s) => (
+                <li><span><b>{localize(s, lang, 'title')}</b><br /><span class="mute">{localize(s, lang, 'text')}</span></span></li>
+              ))}
+            </ol>
+          </>
+        )}
+        {pdf && <a class="pdf" href={pdf.file}>{t(lang, 'membership.pdf')} ↓</a>}
+      </div>
+      <JoinForm lang={lang} />
+    </div>
+  </section>
+</Base>
+<style>
+  h1 { font-size: clamp(34px, 4.5vw, 50px); }
+  .dark :global(.body) { margin-top: 18px; }
+  .steps { list-style: none; padding: 0; margin: 26px 0 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 12px 0; }
+  .steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--brass); color: var(--brass); display: grid; place-items: center; font: 600 19px var(--serif); }
+  .pdf { display: inline-flex; min-height: 44px; align-items: center; color: var(--brass2); font-weight: 600; margin-top: 12px; }
+</style>
