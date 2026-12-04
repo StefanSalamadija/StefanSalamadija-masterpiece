@@ -16,6 +16,31 @@ export function slugFromId(id: string): string {
   return id.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
 }
 
+/**
+ * One address per story. The oldest story with a title keeps the plain slug; a later one gets the
+ * year (dan-pomoraca-2027), or the full date when its year is taken too, then a counter.
+ */
+export function uniqueSlugs(ids: string[]): Record<string, string> {
+  const sorted = [...ids].sort();
+  const dateOf = (id: string) => id.match(/^\d{4}-\d{2}-\d{2}/)?.[0] ?? '';
+  const groups = new Map<string, string[]>();
+  for (const id of sorted) groups.set(slugFromId(id), [...(groups.get(slugFromId(id)) ?? []), id]);
+  const used = new Set<string>();
+  const out: Record<string, string> = {};
+  for (const id of sorted) {
+    const base = slugFromId(id);
+    const date = dateOf(id);
+    const group = groups.get(base)!;
+    const sameYear = group.filter((g) => dateOf(g).slice(0, 4) === date.slice(0, 4)).length > 1;
+    const first = !base ? date || 'vijest' : group[0] === id ? base : sameYear ? `${base}-${date}` : `${base}-${date.slice(0, 4)}`;
+    let slug = first;
+    for (let n = 2; used.has(slug); n++) slug = `${first}-${n}`;
+    used.add(slug);
+    out[id] = slug;
+  }
+  return out;
+}
+
 /** Newest first; on the same day featured items come first. */
 export function sortNews(items: NewsItem[]): NewsItem[] {
   return [...items].sort((a, b) => b.date.localeCompare(a.date) || Number(b.featured) - Number(a.featured));

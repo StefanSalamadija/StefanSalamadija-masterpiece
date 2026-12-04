@@ -32,6 +32,7 @@ const strings = {
   'form.email': { me: 'E-mail', en: 'E-mail' },
   'form.phone': { me: 'Telefon', en: 'Phone' },
   'form.rank': { me: 'Zvanje', en: 'Rank / title' },
+  'form.rank.none': { me: '— izaberite —', en: '— choose —' },
   'form.rank.kdp': { me: 'Kapetan duge plovidbe', en: 'Master, ocean-going' },
   'form.rank.kop': { me: 'Kapetan obalne plovidbe', en: 'Master, coastal' },
   'form.rank.ofc': { me: 'Oficir palube', en: 'Deck officer' },
@@ -55,8 +56,6 @@ const strings = {
   'contact.phone': { me: 'Telefon', en: 'Phone' },
   'membership.steps': { me: 'Kako postati član', en: 'How to join' },
   'membership.pdf': { me: 'Pristupnica za štampu (PDF)', en: 'Printable application form (PDF)' },
-  'brand.line1': { me: 'Udruženje pomorskih kapetana', en: 'Association of Master Mariners' },
-  'brand.line2': { me: 'Crne Gore', en: 'of Montenegro' },
   'brand.tag': { me: 'Strukovno udruženje', en: 'Professional association' },
 } as const satisfies Record<string, Record<Lang, string>>;
 

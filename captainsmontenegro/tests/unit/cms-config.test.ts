@@ -69,6 +69,19 @@ describe('.pages.yml', () => {
     expect(keys(PageDocSchema)).toEqual(['en', 'goals', 'heroImage', 'me', 'steps']);
   });
 
+  test('the CMS requires what the site cannot do without', () => {
+    const news = entry('news').fields;
+    const en = news.find((f) => f.name === 'en')!.fields!;
+    for (const name of ['title', 'summary']) expect(en.find((f) => f.name === name)?.required, `en.${name}`).toBe(true);
+    expect(news.find((f) => f.name === 'gallery')!.fields!.find((f) => f.name === 'src')?.required).toBe(true);
+    const goals = entry('page-home').fields.find((f) => f.name === 'goals')!.fields!;
+    expect(goals.find((f) => f.name === 'icon')?.required).toBe(true);
+    for (const id of ['home', 'about', 'membership', 'seafarers', 'contact', 'privacy']) {
+      const me = entry(`page-${id}`).fields.find((f) => f.name === 'me')!.fields!;
+      expect(me.find((f) => f.name === 'title')?.required, id).toBe(true);
+    }
+  });
+
   test('the home page offers its hero photo as an image upload', () => {
     const hero = entry('page-home').fields.find((f) => f.name === 'heroImage');
     expect(hero?.type).toBe('image');

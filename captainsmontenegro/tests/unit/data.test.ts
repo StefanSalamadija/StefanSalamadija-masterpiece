@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import {
-  BoardSchema, getPage, getSettings, localize, parseBoard, parseDocuments, parseLinks,
+  getPage, getSettings, localize, parseBoard, parseDocuments, parseLinks,
 } from '../../src/lib/data';
 import { renderMd } from '../../src/lib/markdown';
 
@@ -14,9 +14,6 @@ describe('settings', () => {
 });
 
 describe('board', () => {
-  test('rejects a member without an order', () => {
-    expect(BoardSchema.safeParse({ members: [{ name: 'A', roleMe: 'x', roleEn: 'y' }] }).success).toBe(false);
-  });
   test('drops unnamed members and sorts by order', () => {
     const board = parseBoard({ members: [member('', 1), member('B', 2), member('A', 1)] });
     expect(board.map((m) => m.name)).toEqual(['A', 'B']);

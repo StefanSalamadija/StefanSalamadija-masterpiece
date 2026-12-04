@@ -28,26 +28,28 @@ const msgs = {
     <button class="btn gold" type="submit">{t(lang, kind === 'join' ? 'form.send.join' : 'form.send.contact')}</button>
     <a href={pathFor('privacy', lang)}>{t(lang, 'form.privacy')}</a>
   </div>
-  <div class="status full" role="status" hidden></div>
+  <div class="status full" role="status" aria-live="polite"></div>
 </form>
 <script>
   import { initForm } from '../scripts/forms';
   document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(initForm);
 </script>
 <style>
-  .site-form { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 3vw, 36px); display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: var(--ink); }
+  /* The form is a card with its own colours, so it stays readable inside a dark band in either theme. */
+  .site-form { --panel: light-dark(#ffffff, #10243c); --ink: light-dark(#14202e, #e9e4d8); --mute: light-dark(#5a6573, #a7b0bc); --line: light-dark(#e2dccf, #22395a); --bg: light-dark(#f7f4ee, #0a1828); --gold-text: light-dark(#8a6a33, #c9a56a); --focus: light-dark(#8a6a33, #d9bd85); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: clamp(20px, 3vw, 36px); display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: var(--ink); }
   .site-form :global(.full) { grid-column: 1 / -1; }
   @media (max-width: 600px) { .site-form { grid-template-columns: minmax(0, 1fr); } }
   .site-form :global(label) { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
   .site-form :global(input), .site-form :global(select), .site-form :global(textarea) { font: 16px var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); min-height: 48px; width: 100%; }
   .site-form :global(textarea) { min-height: 120px; resize: vertical; }
-  .site-form :global(input:focus), .site-form :global(select:focus), .site-form :global(textarea:focus) { outline: 2px solid var(--brass); outline-offset: 0; }
+  .site-form :global(input:focus), .site-form :global(select:focus), .site-form :global(textarea:focus) { outline: 2px solid var(--focus); outline-offset: 0; }
   .site-form :global([aria-invalid='true']) { border-color: #c0573e; box-shadow: 0 0 0 1px #c0573e; }
   .chk { display: flex !important; gap: 10px; align-items: start; font-weight: 400 !important; }
   .chk input { width: 22px !important; min-height: 22px !important; height: 22px; margin-top: 2px; accent-color: var(--brass); flex: none; padding: 0 !important; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .actions { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
   .actions a { font-size: 14px; color: var(--mute); min-height: 44px; display: inline-flex; align-items: center; }
+  .status:empty { padding: 0; border: 0; background: none; margin-top: -16px; }
   .status { border-left: 3px solid var(--brass); background: color-mix(in srgb, var(--brass) 14%, transparent); padding: 14px 16px; border-radius: 4px; font-size: 15px; overflow-wrap: anywhere; }
   .status[data-tone='err'] { border-left-color: #c0573e; background: color-mix(in srgb, #c0573e 12%, transparent); }
 </style>

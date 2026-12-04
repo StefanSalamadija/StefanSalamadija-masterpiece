@@ -37,7 +37,6 @@ export function initForm(form: HTMLFormElement): void {
   let busy = false;
 
   const show = (text: string, tone: 'ok' | 'err') => {
-    status.hidden = false;
     status.dataset.tone = tone;
     status.textContent = text;
   };

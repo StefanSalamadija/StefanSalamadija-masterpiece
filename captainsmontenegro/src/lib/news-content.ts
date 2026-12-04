@@ -1,19 +1,10 @@
 import { getCollection } from 'astro:content';
-import { slugFromId, sortNews, type NewsItem } from './news';
+import { sortNews, uniqueSlugs, type NewsItem } from './news';
+import { toNewsItem } from './news-schema';
 
 /** All published news, newest first. Drafts are never built. */
 export async function getAllNews(): Promise<NewsItem[]> {
   const entries = await getCollection('news', ({ data }) => !data.draft);
-  return sortNews(
-    entries.map(({ id, data, body }) => ({
-      slug: slugFromId(id),
-      date: data.date,
-      featured: data.featured,
-      image: data.image || undefined,
-      imageAlt: data.imageAlt,
-      gallery: data.gallery.filter((g) => g.src),
-      me: { title: data.title, summary: data.summary, body: body ?? '' },
-      en: data.en ? { title: data.en.title, summary: data.en.summary, body: data.en.body } : undefined,
-    })),
-  );
+  const slugs = uniqueSlugs(entries.map((e) => e.id));
+  return sortNews(entries.map(({ id, data, body }) => toNewsItem(slugs[id], data, body ?? '')));
 }

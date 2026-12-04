@@ -47,7 +47,7 @@ content:
   - name: imageAlt
     label: Opis fotografije
     type: string
-    description: Šta je na fotografiji, za slijepe i slabovide. Obavezno ako ima fotografije.
+    description: Šta je na fotografiji, za slijepe i slabovide. Ako ga ne upišete, koristi se naslov vijesti.
   - name: gallery
     label: Galerija
     type: object
@@ -56,6 +56,7 @@ content:
     - name: src
       label: Fotografija
       type: image
+      required: true
       options: *id001
     - name: alt
       label: Opis fotografije
@@ -78,9 +79,11 @@ content:
     - name: title
       label: Title
       type: string
+      required: true
     - name: summary
       label: Summary
       type: text
+      required: true
       options:
         maxlength: 240
     - name: body
@@ -223,6 +226,7 @@ content:
       - name: title
         label: Naslov
         type: string
+        required: true
       - name: intro
         label: Uvod
         type: text
@@ -250,6 +254,7 @@ content:
       - name: icon
         label: Ikonica
         type: select
+        required: true
         options:
           values:
           - value: flag
@@ -286,6 +291,7 @@ content:
       - name: title
         label: Naslov
         type: string
+        required: true
       - name: intro
         label: Uvod
         type: text
@@ -317,6 +323,7 @@ content:
       - name: title
         label: Naslov
         type: string
+        required: true
       - name: intro
         label: Uvod
         type: text
@@ -367,6 +374,7 @@ content:
       - name: title
         label: Naslov
         type: string
+        required: true
       - name: intro
         label: Uvod
         type: text
@@ -398,6 +406,7 @@ content:
       - name: title
         label: Naslov
         type: string
+        required: true
       - name: intro
         label: Uvod
         type: text
@@ -429,6 +438,7 @@ content:
       - name: title
         label: Naslov
         type: string
+        required: true
       - name: intro
         label: Uvod
         type: text

@@ -16,7 +16,7 @@ Sajt se uređuje u pregledaču, kroz **Pages CMS**. Ne treba ništa instalirati 
    - **Kratak opis (CG)**: jedna ili dvije rečenice (do 240 znakova). Prikazuje se na spisku vijesti i kad neko podijeli vijest na Facebooku ili Viberu.
    - **Tekst (CG)**: sam tekst vijesti. Možete podebljati riječi, praviti spiskove i dodavati linkove.
    - **Naslovna fotografija**: po želji. Fotografiju s telefona možete postaviti takvu kakva je; sajt je sam smanjuje.
-   - **Opis fotografije**: kratko napišite šta je na fotografiji (npr. „Članovi udruženja na skupštini u Kotoru“). Obavezno ako ste postavili fotografiju, jer bez toga sajt neće prihvatiti vijest.
+   - **Opis fotografije**: kratko napišite šta je na fotografiji (npr. „Članovi udruženja na skupštini u Kotoru“). Opis čitaju slijepi i slabovidi posjetioci. Ako ga ne upišete, umjesto opisa koristi se naslov vijesti.
    - **Galerija**: po želji, dodatne fotografije, svaka sa svojim opisom.
 3. Kliknite **Save**. Vijest je na sajtu za 1–2 minuta.
 
@@ -54,5 +54,4 @@ Urednik može mijenjati sve što je navedeno u ovom uputstvu, ali ne i podešava
 ## Ako se izmjena ne pojavi na sajtu
 
 - Sačekajte 5 minuta i osvježite stranicu (na telefonu povucite stranicu nadolje).
-- Ako se izmjena i dalje ne vidi, vjerovatno nedostaje neko obavezno polje, na primjer opis fotografije. Sajt tada zadržava prethodnu ispravnu verziju i ništa se ne kvari. Provjerite polja i sačuvajte ponovo.
-- Ako ni to ne pomogne, javite se Stefanu i recite koju ste vijest ili stranicu mijenjali.
+- Ako se izmjena i dalje ne vidi, sajt je zadržao prethodnu ispravnu verziju i ništa se nije pokvarilo. Javite se Stefanu i recite koju ste vijest ili stranicu mijenjali.

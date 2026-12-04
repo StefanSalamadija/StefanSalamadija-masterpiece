@@ -19,7 +19,7 @@ const text = pageText(home, lang);
 const latest = newsFor(await getAllNews(), lang).slice(0, 3);
 ---
 <Base lang={lang} title="" description={text.intro} path={pathFor('home', lang)} current="home">
-  <section class:list={['hero', { photo: !!home.heroImage }]}>
+  <section class:list={['hero', 'on-navy', { photo: !!home.heroImage }]}>
     {home.heroImage
       ? <img class="hero-photo" src={home.heroImage} alt="" fetchpriority="high" decoding="async" />
       : <HeroScene />}
@@ -84,7 +84,7 @@ const latest = newsFor(await getAllNews(), lang).slice(0, 3);
   .hero h1 { font-size: clamp(40px, 6.2vw, 76px); max-width: 14ch; }
   .hero p { font-size: clamp(16px, 1.6vw, 19px); max-width: 52ch; color: #d4dbe5; margin: 22px 0 30px; }
   .hero .btn.ghost { color: #f1ebdd; }
-  .more { display: inline-flex; min-height: 44px; align-items: center; color: var(--brass); font-weight: 600; text-decoration: none; }
+  .more { display: inline-flex; min-height: 44px; align-items: center; color: var(--gold-text); font-weight: 600; text-decoration: none; }
   .news-band { padding-top: 0; }
   .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
   .dark :global(.prose) { margin-bottom: 20px; }

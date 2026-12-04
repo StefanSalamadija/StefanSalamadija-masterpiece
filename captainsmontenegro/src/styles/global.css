@@ -12,6 +12,9 @@
   --navy2: #132b47;
   --brass: #b8955a;
   --brass2: #d9bd85;
+  /* Gold for text and focus rings: darker on light backgrounds so it stays readable (WCAG AA). */
+  --gold-text: light-dark(#8a6a33, #c9a56a);
+  --focus: light-dark(#8a6a33, #d9bd85);
   --bg: light-dark(#f7f4ee, #0a1828);
   --panel: light-dark(#ffffff, #10243c);
   --ink: light-dark(#14202e, #e9e4d8);
@@ -32,13 +35,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; tex
 h1 { font-size: clamp(36px, 5vw, 56px); }
 h2 { font-size: clamp(30px, 4vw, 44px); }
 h3 { font-size: 23px; }
-:focus-visible { outline: 2px solid var(--brass2); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .wrap { max-width: 1240px; margin: 0 auto; }
 .band { padding: clamp(48px, 6vw, 96px) max(5vw, 16px); }
+.dark, .on-navy { --gold-text: var(--brass); --focus: var(--brass2); }
 .dark { background: var(--navy); color: var(--on-dark); --mute: var(--on-dark-mute); --line: #22395a; --panel: var(--navy2); }
 .mute { color: var(--mute); }
 .lead { font-size: 17px; max-width: 62ch; }
-.rule { display: flex; align-items: center; gap: 14px; color: var(--brass); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.rule { display: flex; align-items: center; gap: 14px; color: var(--gold-text); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
 .rule::before { content: ''; width: 36px; height: 1px; background: currentColor; flex: none; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
 @media (max-width: 800px) { .split { grid-template-columns: minmax(0, 1fr); } }
@@ -54,7 +58,7 @@ h3 { font-size: 23px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
 .prose h2 { font-size: 30px; margin: 1.4em 0 .5em; }
 .prose h3 { margin: 1.3em 0 .4em; }
-.prose a { color: var(--brass); }
+.prose a { color: var(--gold-text); }
 .prose img { border-radius: 4px; margin: 1em 0; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--brass); color: var(--navy); padding: 10px 16px; border-radius: 4px; font-weight: 700; }
 .skip:focus { left: 8px; }

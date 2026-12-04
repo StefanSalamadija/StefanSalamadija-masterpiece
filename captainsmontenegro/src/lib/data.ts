@@ -13,7 +13,10 @@ import seafarersJson from '../data/pages/seafarers.json';
 import contactJson from '../data/pages/contact.json';
 import privacyJson from '../data/pages/privacy.json';
 
+// Pages CMS drops a key when an editor clears the field, so every optional value needs a default:
+// content the CMS accepts must never stop the build.
 const str = z.string().default('');
+const list = <T extends z.ZodType>(item: T) => z.array(item).default([]);
 
 export const SettingsSchema = z.object({
   nameMe: z.string().min(1),
@@ -31,30 +34,30 @@ export type Settings = z.infer<typeof SettingsSchema>;
 
 export const BoardMemberSchema = z.object({
   name: str,
-  roleMe: z.string(),
-  roleEn: z.string(),
+  roleMe: str,
+  roleEn: str,
   photo: z.string().optional(),
-  order: z.number(),
+  order: z.number().default(Number.MAX_SAFE_INTEGER),
 });
-export const BoardSchema = z.object({ members: z.array(BoardMemberSchema) });
+export const BoardSchema = z.object({ members: list(BoardMemberSchema) });
 export type BoardMember = z.infer<typeof BoardMemberSchema>;
 
-export const DocItemSchema = z.object({ titleMe: z.string(), titleEn: str, file: str });
-export const DocumentsSchema = z.object({ items: z.array(DocItemSchema) });
+export const DocItemSchema = z.object({ titleMe: str, titleEn: str, file: str });
+export const DocumentsSchema = z.object({ items: list(DocItemSchema) });
 export type DocItem = z.infer<typeof DocItemSchema>;
 
-export const LinkItemSchema = z.object({ name: z.string(), descMe: str, descEn: str, url: str });
-export const LinksSchema = z.object({ items: z.array(LinkItemSchema) });
+export const LinkItemSchema = z.object({ name: str, descMe: str, descEn: str, url: str });
+export const LinksSchema = z.object({ items: list(LinkItemSchema) });
 export type LinkItem = z.infer<typeof LinkItemSchema>;
 
-export const PageTextSchema = z.object({ title: z.string(), intro: str, body: str });
+export const PageTextSchema = z.object({ title: str, intro: str, body: str });
 export type PageText = z.infer<typeof PageTextSchema>;
 export const GoalSchema = z.object({
-  icon: z.enum(['flag', 'shield', 'cap', 'globe']),
-  titleMe: z.string(), titleEn: str, textMe: z.string(), textEn: str,
+  icon: z.enum(['flag', 'shield', 'cap', 'globe']).default('flag'),
+  titleMe: str, titleEn: str, textMe: str, textEn: str,
 });
 export type Goal = z.infer<typeof GoalSchema>;
-export const StepSchema = z.object({ titleMe: z.string(), titleEn: str, textMe: z.string(), textEn: str });
+export const StepSchema = z.object({ titleMe: str, titleEn: str, textMe: str, textEn: str });
 export type Step = z.infer<typeof StepSchema>;
 export const PageDocSchema = z.object({
   me: PageTextSchema.extend({ title: z.string().min(1) }),
@@ -96,12 +99,17 @@ export function getBoard(): BoardMember[] {
 }
 
 export function parseDocuments(raw: unknown): DocItem[] {
-  return parseFile(DocumentsSchema, raw, 'src/data/documents.json').items.filter((d) => d.file.trim() !== '');
+  return parseFile(DocumentsSchema, raw, 'src/data/documents.json').items.filter((d) => d.titleMe.trim() && d.file.trim());
 }
-export const getDocuments = (): DocItem[] => parseDocuments(documentsJson);
+export function getDocuments(): DocItem[] {
+  if (process.env.DOCS_FIXTURE === '1') {
+    return parseDocuments(JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/documents.json'), 'utf8')));
+  }
+  return parseDocuments(documentsJson);
+}
 
 export function parseLinks(raw: unknown): LinkItem[] {
-  return parseFile(LinksSchema, raw, 'src/data/links.json').items.filter((l) => l.url.startsWith('https://'));
+  return parseFile(LinksSchema, raw, 'src/data/links.json').items.filter((l) => l.name.trim() && l.url.startsWith('https://'));
 }
 export const getLinks = (): LinkItem[] => parseLinks(linksJson);
 
@@ -116,6 +124,13 @@ export function getPage(id: TextPageId): PageDoc {
   const hero = process.env.HERO_FIXTURE;
   if (id === 'home' && hero) return { ...doc, heroImage: hero === 'none' ? '' : hero };
   return doc;
+}
+
+/** Split the association's name for the header: the last two words go on the smaller second line. */
+export function brandLines(name: string): [string, string] {
+  const words = name.trim().split(/\s+/);
+  if (words.length < 4) return [words.join(' '), ''];
+  return [words.slice(0, -2).join(' '), words.slice(-2).join(' ')];
 }
 
 /** Pick `<base>Me` or `<base>En`; English falls back to Montenegrin when empty. */

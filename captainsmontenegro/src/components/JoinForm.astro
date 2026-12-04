@@ -11,7 +11,7 @@ const ranks = ['kdp', 'kop', 'ofc', 'oth'] as const;
   <label>{t(lang, 'form.email')} *<input name="email" type="email" required autocomplete="email" /></label>
   <label>{t(lang, 'form.phone')}<input name="phone" type="tel" autocomplete="tel" /></label>
   <label>{t(lang, 'form.rank')}
-    <select name="rank">{ranks.map((r) => <option value={t(lang, `form.rank.${r}`)}>{t(lang, `form.rank.${r}`)}</option>)}</select>
+    <select name="rank"><option value="">{t(lang, 'form.rank.none')}</option>{ranks.map((r) => <option value={t(lang, `form.rank.${r}`)}>{t(lang, `form.rank.${r}`)}</option>)}</select>
   </label>
   <label class="full">{t(lang, 'form.company')}<input name="company" autocomplete="organization" /></label>
   <label class="full">{t(lang, 'form.message')}<textarea name="message"></textarea></label>
