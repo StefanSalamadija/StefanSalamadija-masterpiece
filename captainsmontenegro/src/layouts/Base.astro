@@ -16,13 +16,19 @@ export interface Props {
   hasAlt?: boolean;
   image?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
   current?: PageId;
 }
-const { lang, title, description, path, alt, current, noindex = false } = Astro.props;
+const { lang, title, description, path, alt, current, image, ogType = 'website', hasAlt = true, noindex = false } = Astro.props;
 const altHref = alt ?? altPath(path, otherLang(lang));
 const settings = getSettings();
 const name = lang === 'me' ? settings.nameMe : settings.nameEn;
 const fullTitle = title ? `${title} · ${name}` : name;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const canonical = abs(path);
+const meUrl = lang === 'me' ? canonical : abs(altHref);
+const enUrl = lang === 'en' ? canonical : abs(altHref);
+const ogImage = abs(image ?? '/og-default.png');
 ---
 <!doctype html>
 <html lang={lang === 'me' ? 'sr-Latn-ME' : 'en'}>
@@ -31,7 +37,27 @@ const fullTitle = title ? `${title} · ${name}` : name;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0c1e33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {(lang === 'me' || hasAlt) && <link rel="alternate" hreflang="sr-ME" href={meUrl} />}
+        {(lang === 'en' || hasAlt) && <link rel="alternate" hreflang="en" href={enUrl} />}
+        {(lang === 'me' || hasAlt) && <link rel="alternate" hreflang="x-default" href={meUrl} />}
+      </>
+    )}
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title || name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={lang === 'me' ? 'sr_ME' : 'en_GB'} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {settings.cfAnalyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: settings.cfAnalyticsToken })}></script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'skip')}</a>

@@ -15,7 +15,7 @@ const hasAlt = lang === 'en' || !!item.en;
 const alt = altPath(path, otherLang(lang), { newsHasEn: hasAlt });
 const url = new URL(path, Astro.site).href;
 ---
-<Base lang={lang} title={text.title} description={text.summary} path={path} alt={alt} hasAlt={hasAlt} image={item.image} current="news">
+<Base lang={lang} title={text.title} description={text.summary} path={path} alt={alt} hasAlt={hasAlt} image={item.image} ogType="article" current="news">
   <article class="band article">
     <div class="wrap narrow">
       <a class="back" href={pathFor('news', lang)}>← {t(lang, 'news.back')}</a>
