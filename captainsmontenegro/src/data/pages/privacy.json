@@ -2,11 +2,11 @@
   "me": {
     "title": "Privatnost",
     "intro": "Kako postupamo sa podacima koje nam pošaljete.",
-    "body": "Tekst o privatnosti slijedi."
+    "body": "## Koje podatke prikupljamo\n\nSajt prikuplja samo podatke koje sami upišete u pristupnicu ili kontakt formu: ime i prezime, e-mail adresu i, ako ih navedete, telefon, zvanje, kompaniju ili brod i poruku.\n\n## Zašto\n\nPodatke koristimo isključivo da obradimo vašu pristupnicu ili odgovorimo na poruku. Ne prodajemo ih, ne ustupamo trećim licima u marketinške svrhe i ne šaljemo vam reklamne poruke.\n\n## Kako stižu do nas\n\nPoruka iz forme se preko servisa Web3Forms prosljeđuje na zvanični e-mail udruženja. Web3Forms podatke prenosi samo radi isporuke poruke.\n\n## Koliko ih čuvamo\n\nPodatke iz pristupnice čuvamo dok traje postupak prijema, a za članove dok traje članstvo. Poruke iz kontakt forme čuvamo dok je potrebno da odgovorimo na upit.\n\n## Vaša prava\n\nMožete tražiti uvid u svoje podatke, njihovu ispravku ili brisanje tako što ćete nam pisati na zvanični e-mail udruženja, naveden na stranici Kontakt.\n\n## Kolačići\n\nSajt ne koristi kolačiće za praćenje posjetilaca."
   },
   "en": {
     "title": "Privacy",
     "intro": "How we handle the details you send us.",
-    "body": "Privacy text to follow."
+    "body": "## What we collect\n\nThe site collects only what you type into the membership or contact form: your name, e-mail address and, if you give them, phone number, rank, company or vessel and message.\n\n## Why\n\nWe use these details only to process your application or answer your message. We do not sell them, pass them to third parties for marketing, or send you advertising.\n\n## How they reach us\n\nForm messages are forwarded to the Association's official e-mail address by the Web3Forms service, which handles the data only to deliver the message.\n\n## How long we keep them\n\nApplication details are kept while the application is processed and, for members, for as long as the membership lasts. Contact messages are kept as long as needed to answer them.\n\n## Your rights\n\nYou can ask to see, correct or delete your details by writing to the Association's official e-mail address, shown on the Contact page.\n\n## Cookies\n\nThe site does not use cookies to track visitors."
   }
 }
