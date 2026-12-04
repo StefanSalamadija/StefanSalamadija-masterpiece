@@ -24,7 +24,7 @@ Sajt je trenutno u folderu `captainsmontenegro/` repozitorijuma Masterpiece. Pag
    - Environment variable: `NODE_VERSION` = `22`
 4. **(Stefan)** **Save and Deploy**. Za 1–2 minuta sajt je na adresi `captainsmontenegro.pages.dev` (ili sličnoj). Pošaljite tu adresu Claude-u.
 
-Provjera (Claude): `/`, `/en/` i `/vijesti` vraćaju 200.
+Provjera (Claude): `/`, `/en/`, `/vijesti`, `/vijesti/2` i jedna vijest vraćaju 200, bez preusmjeravanja.
 
 Svaka nova izmjena u repozitorijumu (iz admin panela ili od Claude-a) automatski pokreće novu objavu. Ako objava ne uspije, ostaje prethodna verzija sajta.
 
