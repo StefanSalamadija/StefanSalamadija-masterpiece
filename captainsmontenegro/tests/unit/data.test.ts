@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import {
   BoardSchema, getPage, getSettings, localize, parseBoard, parseDocuments, parseLinks,
@@ -46,6 +47,25 @@ describe('pages', () => {
   test('every page text has a Montenegrin title', () => {
     for (const id of ['home', 'about', 'membership', 'seafarers', 'contact', 'privacy'] as const) {
       expect(getPage(id).me.title.length).toBeGreaterThan(0);
+    }
+  });
+  test('the home page keeps a hero photo slot, and a photo it names exists', () => {
+    const src = getPage('home').heroImage;
+    expect(typeof src).toBe('string');
+    if (src) expect(existsSync(`public${src}`), src).toBe(true);
+  });
+  test('other pages need no hero photo', () => {
+    expect(getPage('about').heroImage).toBeUndefined();
+  });
+  test('HERO_FIXTURE replaces the home hero photo, and "none" clears it', () => {
+    try {
+      process.env.HERO_FIXTURE = '/uploads/images/fixture.jpg';
+      expect(getPage('home').heroImage).toBe('/uploads/images/fixture.jpg');
+      expect(getPage('about').heroImage).toBeUndefined();
+      process.env.HERO_FIXTURE = 'none';
+      expect(getPage('home').heroImage).toBe('');
+    } finally {
+      delete process.env.HERO_FIXTURE;
     }
   });
   test('home has four goals and membership has steps', () => {

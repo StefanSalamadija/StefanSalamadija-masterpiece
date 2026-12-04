@@ -40,6 +40,7 @@ U istoj vijesti, u dijelu **English translation (optional)**, upišite naslov, k
 | **Dokumenti** | Statut, program rada i drugi PDF dokumenti. Za PDF pristupnicu neka naziv fajla sadrži riječ „pristupnica“, pa će se pojaviti i na stranici Članstvo. |
 | **Korisni linkovi** | Linkovi na stranici „Za pomorce“. Adresa mora početi sa `https://`. |
 | **Tekstovi stranica** | Tekstovi na stranicama Početna (i ciljevi udruženja), O nama, Članstvo (i koraci), Za pomorce, Kontakt i Privatnost, na oba jezika. Ako engleski tekst ostane prazan, prikazuje se crnogorski. |
+| **Tekstovi stranica → Početna** | Polje **Fotografija naslovne strane**: široka, vodoravna fotografija iza naslova (bar 1600 px široka). Naslov ostaje čitljiv preko bilo koje fotografije. Ako polje ispraznite, prikazuje se ilustracija Boke. |
 
 ## Poziv novog urednika
 

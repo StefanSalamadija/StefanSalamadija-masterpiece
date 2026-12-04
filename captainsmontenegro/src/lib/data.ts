@@ -61,6 +61,8 @@ export const PageDocSchema = z.object({
   en: PageTextSchema,
   goals: z.array(GoalSchema).optional(),
   steps: z.array(StepSchema).optional(),
+  /** Home only: photo behind the headline, e.g. /uploads/images/boka.jpg. Empty shows the illustration. */
+  heroImage: z.string().optional(),
 });
 export type PageDoc = z.infer<typeof PageDocSchema>;
 
@@ -110,7 +112,10 @@ const pages = {
 export type TextPageId = Exclude<PageId, 'news'>;
 
 export function getPage(id: TextPageId): PageDoc {
-  return parseFile(PageDocSchema, pages[id], `src/data/pages/${id}.json`);
+  const doc = parseFile(PageDocSchema, pages[id], `src/data/pages/${id}.json`);
+  const hero = process.env.HERO_FIXTURE;
+  if (id === 'home' && hero) return { ...doc, heroImage: hero === 'none' ? '' : hero };
+  return doc;
 }
 
 /** Pick `<base>Me` or `<base>En`; English falls back to Montenegrin when empty. */

@@ -57,3 +57,16 @@ test('for seafarers lists only links with an address, opening safely', async ({ 
   }
   await expect(page.getByText('Uprava pomorske sigurnosti')).toHaveCount(0);
 });
+
+for (const path of ['/', '/en/']) {
+  test(`${path} shows the hero photo behind the headline, loaded early`, async ({ page }) => {
+    await page.goto(path);
+    const photo = page.locator('.hero img.hero-photo');
+    await expect(photo).toHaveCount(1);
+    await expect(photo).toHaveAttribute('src', /^\/uploads\/images\/.+\.jpg$/);
+    await expect(photo).toHaveAttribute('alt', '');
+    await expect(photo).toHaveAttribute('fetchpriority', 'high');
+    expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(page.locator('.hero .scene')).toHaveCount(0);
+  });
+}

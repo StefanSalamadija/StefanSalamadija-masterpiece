@@ -212,6 +212,10 @@ content:
     type: file
     path: src/data/pages/home.json
     fields:
+    - name: heroImage
+      label: Fotografija naslovne strane
+      description: Široka fotografija iza naslova na početnoj strani (vodoravna, bar 1600 px široka). Ako je polje prazno, prikazuje se ilustracija Boke.
+      type: image
     - name: me
       label: Crnogorski
       type: object

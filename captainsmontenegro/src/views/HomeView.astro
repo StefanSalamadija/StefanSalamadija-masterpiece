@@ -19,8 +19,10 @@ const text = pageText(home, lang);
 const latest = newsFor(await getAllNews(), lang).slice(0, 3);
 ---
 <Base lang={lang} title="" description={text.intro} path={pathFor('home', lang)} current="home">
-  <section class="hero">
-    <HeroScene />
+  <section class:list={['hero', { photo: !!home.heroImage }]}>
+    {home.heroImage
+      ? <img class="hero-photo" src={home.heroImage} alt="" fetchpriority="high" decoding="async" />
+      : <HeroScene />}
     <div class="in">
       <div class="rule">{t(lang, 'brand.tag')}</div>
       <h1>{text.title}</h1>
@@ -87,4 +89,18 @@ const latest = newsFor(await getAllNews(), lang).slice(0, 3);
   .head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
   .dark :global(.prose) { margin-bottom: 20px; }
   @media (max-width: 480px) { .in { padding-bottom: 210px; } }
+  /* Photo hero: the photo fills the band and a navy veil keeps the headline legible over any picture. */
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .photo::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg, rgb(12 30 51 / .9) 0%, rgb(12 30 51 / .72) 42%, rgb(12 30 51 / .2) 78%, rgb(12 30 51 / .1) 100%),
+      linear-gradient(0deg, rgb(12 30 51 / .55) 0%, transparent 35%);
+  }
+  .photo .in { z-index: 2; min-height: clamp(520px, 78vh, 780px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-bottom: clamp(72px, 9vw, 120px); }
+  .photo h1, .photo p { text-shadow: 0 1px 18px rgb(12 30 51 / .6); }
+  @media (max-width: 760px) {
+    .photo::before { background: linear-gradient(180deg, rgb(12 30 51 / .82) 0%, rgb(12 30 51 / .7) 55%, rgb(12 30 51 / .88) 100%); }
+    .photo .in { min-height: 0; padding-bottom: 72px; }
+  }
 </style>

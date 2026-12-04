@@ -66,6 +66,11 @@ describe('.pages.yml', () => {
       const steps = e.fields.find((f) => f.name === 'steps');
       if (steps) expect(names(steps.fields!)).toEqual(keys(StepSchema));
     }
-    expect(keys(PageDocSchema)).toEqual(['en', 'goals', 'me', 'steps']);
+    expect(keys(PageDocSchema)).toEqual(['en', 'goals', 'heroImage', 'me', 'steps']);
+  });
+
+  test('the home page offers its hero photo as an image upload', () => {
+    const hero = entry('page-home').fields.find((f) => f.name === 'heroImage');
+    expect(hero?.type).toBe('image');
   });
 });

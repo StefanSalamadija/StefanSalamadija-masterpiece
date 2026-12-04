@@ -27,7 +27,7 @@ export default defineConfig({
     },
   ],
   webServer: [
-    server('dist-full', 4321, { BOARD_FIXTURE: '1', PUBLIC_FORM_KEY_OVERRIDE: 'test-key' }),
-    server('dist-bare', 4322, {}),
+    server('dist-full', 4321, { BOARD_FIXTURE: '1', PUBLIC_FORM_KEY_OVERRIDE: 'test-key', HERO_FIXTURE: '/uploads/images/fixture.jpg' }),
+    server('dist-bare', 4322, { HERO_FIXTURE: 'none' }),
   ],
 });
