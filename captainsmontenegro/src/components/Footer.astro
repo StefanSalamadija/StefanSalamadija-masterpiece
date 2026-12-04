@@ -1,0 +1,22 @@
+---
+import { pathFor, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang; name: string }
+const { lang, name } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© {year} {name}</span>
+    <span class="links">
+      <a href={pathFor('privacy', lang)}>{t(lang, 'footer.privacy')}</a>
+      <a href="#top">{t(lang, 'footer.top')} ↑</a>
+    </span>
+  </div>
+</footer>
+<style>
+  .site-footer { background: #081524; color: #8f9aab; font-size: 14px; padding: 24px max(5vw, 16px); }
+  .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+</style>

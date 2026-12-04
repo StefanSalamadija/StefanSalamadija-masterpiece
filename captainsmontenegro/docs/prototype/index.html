@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="sr-ME" data-l="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Udruženje pomorskih kapetana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, dignified, quietly proud; an institution of masters, not a charter company.
+   IDEA: a master's certificate laid over a night chart of the Bay of Kotor — brass rules, fine lines, seals.
+   PICTURE: layered illustrated scene: Boka mountains at dusk, still water, a three-masted training ship, brass compass rose.
+   COLOUR and TYPE: deep Adriatic navy dominant, warm ivory support, polished brass accent; EB Garamond titles, Manrope text.
+   LAYOUT: full-bleed navy hero with scene, then alternating ivory/navy bands: goals, board, news, membership form, links, contact. */
+:root{color-scheme:light dark;
+--navy:#0c1e33;--navy2:#132b47;--brass:#b8955a;--brass2:#d9bd85;
+--bg:light-dark(#f7f4ee,#0a1828);--panel:light-dark(#ffffff,#10243c);--ink:light-dark(#14202e,#e9e4d8);
+--mute:light-dark(#5a6573,#a7b0bc);--line:light-dark(#e2dccf,#22395a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+html[data-l=en] [lang=me],html[data-l=me] [lang=en]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.dark{background:var(--navy);color:#ece6d8}.dark .mute{color:#aab4c2}
+.mute{color:var(--mute)}
+.rule{display:flex;align-items:center;gap:14px;color:var(--brass);font-size:14px;font-weight:600;margin-bottom:14px}
+.rule::before{content:"";width:36px;height:1px;background:currentColor}
+.lead{font-size:17px;max-width:62ch}
+.sample{font-size:13px;color:var(--mute);margin-top:18px}.dark .sample{color:#8f9aab}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#ece6d8;border-bottom:1px solid #22395a}
+.hd{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand b{font:600 19px/1.1 "EB Garamond",serif;display:block}
+.brand small{font-size:12px;color:#aab4c2}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:#1b3556}
+.lang{display:flex;border:1px solid #3a5272;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:9px 14px;min-height:20px}
+.lang button[aria-pressed=true]{background:var(--brass);color:var(--navy)}
+.menu{all:unset;cursor:pointer;padding:10px;font-size:22px;line-height:1;color:#ece6d8}.menu{display:none}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:2px}
+@media(max-width:960px){
+ .menu{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid #22395a}
+ header.open nav{display:flex}nav a{padding:14px 12px}
+ .brand small{display:none}}
+@media(max-width:480px){.hd{gap:10px}.brand b{font-size:16px}.brand svg{width:34px;height:34px}.lang button{padding:9px 10px}.hero .in{padding-bottom:210px}}
+
+/* hero */
+.hero{position:relative;background:var(--navy);color:#f1ebdd;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(72px,11vw,150px) max(5vw,16px) clamp(150px,20vw,260px)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);max-width:14ch}
+.hero p{font-size:clamp(16px,1.6vw,19px);max-width:52ch;color:#d4dbe5;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--brass);cursor:pointer;font-family:inherit}
+.btn.gold{background:var(--brass);color:var(--navy)}.btn.gold:hover{background:var(--brass2)}
+.btn.ghost{color:#f1ebdd;background:transparent}.btn.ghost:hover{background:#ffffff14}
+
+/* goals */
+.grid{display:grid;gap:clamp(16px,2vw,28px)}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.goal{border-top:1px solid var(--brass);padding-top:22px}
+.goal svg{width:40px;height:40px;color:var(--brass);margin-bottom:14px}
+.goal p{margin:10px 0 0;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* board + docs */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:28px}
+.person{border:1px solid #2b4466;border-radius:6px;padding:18px;background:var(--navy2)}
+.person .ph{width:56px;height:56px;border-radius:50%;border:1px solid var(--brass);display:grid;place-items:center;color:var(--brass);font:600 20px "EB Garamond",serif;margin-bottom:12px}
+.person b{display:block;font-size:15px}.person span{font-size:13px;color:#aab4c2}
+.docs{list-style:none;padding:0;margin:20px 0 0}
+.docs li{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #22395a}
+.docs li span:last-child{color:var(--brass2);font-size:13px;white-space:nowrap}
+
+/* news */
+.news{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.news .img{aspect-ratio:16/9;background:var(--navy)}.news .img svg{width:100%;height:100%;display:block}
+.news .tx{padding:22px}.news time{font-size:13px;color:var(--brass);font-weight:600}
+.news h3{margin:8px 0 10px;font-size:23px}.news p{margin:0;color:var(--mute);font-size:15px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+
+/* membership */
+.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);display:grid;place-items:center;font:600 19px "EB Garamond",serif}
+form{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,36px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+form .full{grid-column:1/-1}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:16px Manrope,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:0}
+.ok{grid-column:1/-1;background:color-mix(in srgb,var(--brass) 16%,transparent);border-left:3px solid var(--brass);padding:14px 16px;border-radius:4px;font-size:15px}
+.chk{display:flex;gap:10px;align-items:start;font-weight:400}.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--brass)}
+
+/* links + contact */
+.links a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.links a:hover b{color:var(--brass)}.links b{font-weight:600;display:block}.links small{color:var(--mute);font-size:14px}
+.links .arr{color:var(--brass);font-size:20px;flex:none}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;margin:24px 0 0}
+.contact dt{color:#aab4c2;font-size:14px}.contact dd{margin:0}
+.blank{border-bottom:1px dashed #5a7090;color:#8f9aab;padding:0 2px}
+footer{background:#081524;color:#8f9aab;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="hd">
+  <a class="brand" href="#top" aria-label="Početna">
+   <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="19.5" fill="none" stroke="#b8955a"/><circle cx="21" cy="21" r="15" fill="none" stroke="#b8955a" stroke-width=".6"/><path d="M21 5 24 21 21 37 18 21Z" fill="#b8955a"/><path d="M5 21 21 18 37 21 21 24Z" fill="#d9bd85" opacity=".55"/><circle cx="21" cy="21" r="2" fill="#0c1e33"/></svg>
+   <span><b><span lang="me">Udruženje pomorskih kapetana</span><span lang="en">Association of Master Mariners</span></b><small><span lang="me">Crne Gore</span><span lang="en">of Montenegro</span></small></span>
+  </a>
+  <nav aria-label="Glavni meni">
+   <a href="#onama"><span lang="me">O nama</span><span lang="en">About</span></a>
+   <a href="#vijesti"><span lang="me">Vijesti</span><span lang="en">News</span></a>
+   <a href="#clanstvo"><span lang="me">Članstvo</span><span lang="en">Membership</span></a>
+   <a href="#pomorci"><span lang="me">Za pomorce</span><span lang="en">For seafarers</span></a>
+   <a href="#kontakt"><span lang="me">Kontakt</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Jezik / Language">
+   <button type="button" data-set="me" aria-pressed="true">ME</button><button type="button" data-set="en" aria-pressed="false">EN</button>
+  </div>
+  <button class="menu" type="button" aria-label="Meni" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<section class="hero">
+ <svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a2e"/><stop offset=".62" stop-color="#1c3a5e"/><stop offset=".8" stop-color="#7d6a58"/><stop offset=".9" stop-color="#c39a68"/></linearGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4566"/><stop offset="1" stop-color="#0a1828"/></linearGradient>
+   <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c1e33" stop-opacity=".92"/><stop offset=".55" stop-color="#0c1e33" stop-opacity=".25"/><stop offset="1" stop-color="#0c1e33" stop-opacity="0"/></linearGradient>
+   <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3d9a4"/><stop offset=".4" stop-color="#e2b877" stop-opacity=".6"/><stop offset="1" stop-color="#e2b877" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1440" height="760" fill="url(#sky)"/>
+  <circle cx="1060" cy="560" r="170" fill="url(#sun)"/>
+  <g fill="#b8955a" opacity=".5"><circle cx="980" cy="90" r="1.3"/><circle cx="1180" cy="150" r="1"/><circle cx="1320" cy="70" r="1.4"/><circle cx="860" cy="170" r="1"/><circle cx="1250" cy="240" r="1"/><circle cx="700" cy="60" r="1.1"/></g>
+  <path d="M0 560 L120 470 L210 500 L330 400 L430 455 L540 380 L660 450 L760 420 L880 500 L1440 500 L1440 600 L0 600Z" fill="#2c4462" opacity=".7"/>
+  <path d="M520 600 L700 470 L790 505 L900 430 L1010 480 L1110 440 L1230 495 L1330 455 L1440 480 L1440 610 L520 610Z" fill="#203651"/>
+  <path d="M0 610 L90 545 L180 575 L300 520 L380 560 L470 535 L600 610Z" fill="#182c45"/>
+  <g fill="#e9c98f" opacity=".75"><circle cx="760" cy="596" r="1.6"/><circle cx="790" cy="598" r="1.2"/><circle cx="1180" cy="597" r="1.5"/><circle cx="1215" cy="598" r="1.1"/><circle cx="340" cy="602" r="1.3"/></g>
+  <rect y="606" width="1440" height="160" fill="url(#sea)"/>
+  <g stroke="#e2b877" stroke-linecap="round" opacity=".55"><path d="M970 630h180M1000 650h120M1030 672h70M940 696h220" stroke-width="1.5"/></g>
+  <g stroke="#6f8bad" opacity=".35" stroke-width="1"><path d="M60 640h220M380 668h160M180 700h300M620 720h260M1220 728h180"/></g>
+  <!-- training ship -->
+  <g transform="translate(980 470)">
+   <path d="M-150 132 L150 132 L128 158 L-126 158Z" fill="#0b1726"/>
+   <path d="M-150 132 L150 132" stroke="#d9bd85" stroke-width="1.5"/>
+   <path d="M-150 132 L-205 112" stroke="#0b1726" stroke-width="3"/>
+   <g stroke="#0b1726" stroke-width="4"><path d="M-80 132V-30M10 132V-60M95 132V-20"/></g>
+   <g fill="#e8dfcc" opacity=".92">
+    <path d="M-118 10 Q-80 0 -42 10 L-46 46 Q-80 38 -114 46Z"/><path d="M-112 56 Q-80 48 -48 56 L-50 92 Q-80 86 -110 92Z"/>
+    <path d="M-32 -20 Q10 -30 52 -20 L48 16 Q10 8 -28 16Z"/><path d="M-28 26 Q10 18 48 26 L46 66 Q10 58 -26 66Z"/><path d="M-24 76 Q10 70 44 76 L42 108 Q10 102 -22 108Z"/>
+    <path d="M60 20 Q95 12 130 20 L126 54 Q95 46 64 54Z"/><path d="M64 64 Q95 56 126 64 L124 98 Q95 92 66 98Z"/>
+    <path d="M-150 128 L-90 30 L-90 128Z" opacity=".75"/>
+   </g>
+   <path d="M-126 160 Q0 172 128 160" stroke="#e2b877" stroke-width="1" fill="none" opacity=".5"/>
+  </g>
+  <!-- compass rose -->
+  <g transform="translate(1170 150)" stroke="#b8955a" fill="none" opacity=".45">
+   <circle r="72"/><circle r="60" stroke-dasharray="2 5"/><circle r="22"/>
+   <path d="M0-86 8 0 0 86-8 0Z" fill="#b8955a" fill-opacity=".35"/><path d="M-86 0 0-8 86 0 0 8Z" fill="#b8955a" fill-opacity=".2"/>
+   <path d="M-52-52 52 52M52-52-52 52" stroke-width=".7"/>
+  </g>
+  <rect width="1440" height="760" fill="url(#fade)"/>
+ </svg>
+ <div class="in">
+  <div class="rule"><span lang="me">Strukovno udruženje</span><span lang="en">Professional association</span></div>
+  <h1><span lang="me">Udruženje pomorskih kapetana Crne Gore</span><span lang="en">Association of Master Mariners of Montenegro</span></h1>
+  <p><span lang="me">Okupljamo kapetane i pomorske profesionalce s ciljem afirmacije crnogorskog pomorstva i boljeg položaja pomoraca, na moru i na kopnu.</span><span lang="en">We bring together masters and maritime professionals to promote Montenegrin seafaring and to improve the standing of seafarers, at sea and ashore.</span></p>
+  <div class="btns">
+   <a class="btn gold" href="#clanstvo"><span lang="me">Postanite član</span><span lang="en">Become a member</span></a>
+   <a class="btn ghost" href="#vijesti"><span lang="me">Najnovije vijesti</span><span lang="en">Latest news</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="onama">
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <div class="rule"><span lang="me">O nama</span><span lang="en">About us</span></div>
+    <h2><span lang="me">Struka koja je stoljećima gradila Boku i Crnu Goru</span><span lang="en">A profession that shaped Boka and Montenegro for centuries</span></h2>
+   </div>
+   <p class="lead mute"><span lang="me">Udruženje okuplja zapovjednike brodova, aktivne i u penziji, kao i druge pomorske profesionalce. Zastupamo interese struke pred institucijama, njegujemo pomorsku tradiciju i radimo na tome da pomorsko zanimanje ostane cijenjeno i privlačno za nove generacije.</span><span lang="en">The Association brings together shipmasters, active and retired, and other maritime professionals. We represent the profession before institutions, preserve our maritime heritage, and work to keep seafaring a respected and attractive career for new generations.</span></p>
+  </div>
+  <div class="grid g4" style="margin-top:56px">
+   <div class="goal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="9" r="4"/><path d="M20 13v22M10 22H6a14 14 0 0 0 28 0h-4M14 18h12"/></svg>
+    <h3><span lang="me">Afirmacija pomorstva</span><span lang="en">Promoting seafaring</span></h3>
+    <p><span lang="me">Podižemo svijest javnosti o značaju pomorstva za ekonomiju i identitet Crne Gore.</span><span lang="en">Raising public awareness of seafaring's role in Montenegro's economy and identity.</span></p></div>
+   <div class="goal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 5 33 10v9c0 8-6 14-13 16-7-2-13-8-13-16v-9Z"/><path d="m14 20 4 4 8-8"/></svg>
+    <h3><span lang="me">Položaj pomoraca</span><span lang="en">Seafarers' rights</span></h3>
+    <p><span lang="me">Zalažemo se za bolje uslove rada, socijalnu i pravnu zaštitu pomoraca i njihovih porodica.</span><span lang="en">Advocating better working conditions and social and legal protection for seafarers and their families.</span></p></div>
+   <div class="goal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 14 20 7l16 7-16 7Z"/><path d="M10 17v9c4 4 16 4 20 0v-9M36 14v10"/></svg>
+    <h3><span lang="me">Znanje i obrazovanje</span><span lang="en">Knowledge and training</span></h3>
+    <p><span lang="me">Prenosimo iskustvo mlađim kolegama i sarađujemo sa pomorskim školama i fakultetom.</span><span lang="en">Passing experience on to younger colleagues and working with maritime schools and faculty.</span></p></div>
+   <div class="goal"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5 5 25 0 30M20 5c-5 5-5 25 0 30"/></svg>
+    <h3><span lang="me">Saradnja</span><span lang="en">Cooperation</span></h3>
+    <p><span lang="me">Gradimo partnerstva sa institucijama, kompanijama i srodnim udruženjima u regionu i svijetu.</span><span lang="en">Building partnerships with institutions, companies and sister associations in the region and worldwide.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap split">
+  <div>
+   <div class="rule"><span lang="me">Uprava</span><span lang="en">Board</span></div>
+   <h2><span lang="me">Organi udruženja</span><span lang="en">Governing bodies</span></h2>
+   <div class="board">
+    <div class="person"><div class="ph">—</div><b class="blank"><span lang="me">Ime i prezime</span><span lang="en">Full name</span></b><br><span><span lang="me">Predsjednik</span><span lang="en">President</span></span></div>
+    <div class="person"><div class="ph">—</div><b class="blank"><span lang="me">Ime i prezime</span><span lang="en">Full name</span></b><br><span><span lang="me">Potpredsjednik</span><span lang="en">Vice-president</span></span></div>
+    <div class="person"><div class="ph">—</div><b class="blank"><span lang="me">Ime i prezime</span><span lang="en">Full name</span></b><br><span><span lang="me">Sekretar</span><span lang="en">Secretary</span></span></div>
+   </div>
+   <p class="sample"><span lang="me">Imena i fotografije uprave unosimo kad ih dostavite.</span><span lang="en">Board names and photos to be added once supplied.</span></p>
+  </div>
+  <div>
+   <div class="rule"><span lang="me">Dokumenti</span><span lang="en">Documents</span></div>
+   <h2><span lang="me">Statut i akti</span><span lang="en">Statute and bylaws</span></h2>
+   <ul class="docs">
+    <li><span><span lang="me">Statut udruženja</span><span lang="en">Statute of the Association</span></span><span>PDF</span></li>
+    <li><span><span lang="me">Program rada</span><span lang="en">Work programme</span></span><span>PDF</span></li>
+    <li><span><span lang="me">Etički kodeks</span><span lang="en">Code of ethics</span></span><span>PDF</span></li>
+    <li><span><span lang="me">Pristupnica (za štampu)</span><span lang="en">Membership form (printable)</span></span><span>PDF</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="vijesti">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="rule"><span lang="me">Vijesti i događaji</span><span lang="en">News and events</span></div>
+   <h2><span lang="me">Iz rada udruženja</span><span lang="en">From the Association</span></h2></div>
+   <a class="btn ghost" style="color:var(--ink)" href="#vijesti"><span lang="me">Sve vijesti</span><span lang="en">All news</span></a>
+  </div>
+  <div class="grid g3" id="news"></div>
+  <p class="sample"><span lang="me">Primjeri vijesti za prototip; prave vijesti unosite sami kroz admin panel.</span><span lang="en">Sample stories for the prototype; real news is added through the admin panel.</span></p>
+ </div>
+</section>
+
+<section class="band dark" id="clanstvo">
+ <div class="wrap split">
+  <div>
+   <div class="rule"><span lang="me">Članstvo</span><span lang="en">Membership</span></div>
+   <h2><span lang="me">Pridružite se kolegama</span><span lang="en">Join your colleagues</span></h2>
+   <p class="mute lead" style="margin-top:18px"><span lang="me">Članstvo je otvoreno za kapetane duge i obalne plovidbe, aktivne i u penziji, kao i za ostale pomorske profesionalce koji dijele ciljeve udruženja.</span><span lang="en">Membership is open to masters in ocean-going and coastal trade, active and retired, and to other maritime professionals who share the Association's aims.</span></p>
+   <ol class="steps">
+    <li><span><b><span lang="me">Popunite pristupnicu</span><span lang="en">Fill in the form</span></b><br><span class="mute"><span lang="me">Online ili u PDF-u.</span><span lang="en">Online or as a PDF.</span></span></span></li>
+    <li><span><b><span lang="me">Javimo vam se</span><span lang="en">We get in touch</span></b><br><span class="mute"><span lang="me">Sekretar potvrđuje prijem i šalje detalje o članarini.</span><span lang="en">The secretary confirms and sends membership fee details.</span></span></span></li>
+    <li><span><b><span lang="me">Dobrodošli</span><span lang="en">Welcome aboard</span></b><br><span class="mute"><span lang="me">Pozivamo vas na sljedeći skup i u mrežu članova.</span><span lang="en">You are invited to the next meeting and the members' network.</span></span></span></li>
+   </ol>
+  </div>
+  <form id="join" novalidate>
+   <label><span><span lang="me">Ime i prezime</span><span lang="en">Full name</span> *</span><input id="f-name" name="name" required autocomplete="name"></label>
+   <label><span>E-mail *</span><input id="f-mail" name="email" type="email" required autocomplete="email"></label>
+   <label><span><span lang="me">Telefon</span><span lang="en">Phone</span></span><input id="f-tel" name="tel" type="tel" autocomplete="tel"></label>
+   <label><span><span lang="me">Zvanje</span><span lang="en">Rank / title</span></span>
+    <select id="f-rank" name="rank">
+     <option value="kdp" data-en="Master, ocean-going">Kapetan duge plovidbe</option>
+     <option value="kop" data-en="Master, coastal">Kapetan obalne plovidbe</option>
+     <option value="ofc" data-en="Deck officer">Oficir palube</option>
+     <option value="oth" data-en="Other maritime professional">Drugi pomorski profesionalac</option>
+    </select></label>
+   <label class="full"><span><span lang="me">Kompanija / brod (nije obavezno)</span><span lang="en">Company / vessel (optional)</span></span><input id="f-co" name="company"></label>
+   <label class="full"><span><span lang="me">Poruka</span><span lang="en">Message</span></span><textarea id="f-msg" name="msg"></textarea></label>
+   <label class="chk full"><input id="f-ok" type="checkbox" required><span><span lang="me">Saglasan/na sam da udruženje čuva moje podatke radi obrade prijave.</span><span lang="en">I agree that the Association may keep my details to process this application.</span> *</span></label>
+   <div class="full"><button class="btn gold" type="submit"><span lang="me">Pošalji pristupnicu</span><span lang="en">Send application</span></button></div>
+   <div class="ok" id="ok" hidden></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="pomorci">
+ <div class="wrap split">
+  <div>
+   <div class="rule"><span lang="me">Za pomorce</span><span lang="en">For seafarers</span></div>
+   <h2><span lang="me">Korisni linkovi i informacije</span><span lang="en">Useful links and information</span></h2>
+   <p class="mute lead" style="margin-top:18px"><span lang="me">Propisi, institucije i međunarodne organizacije na jednom mjestu. U ovu sekciju kasnije mogu ići i oglasi za posao i galerija.</span><span lang="en">Regulations, institutions and international bodies in one place. Job notices and a gallery can be added here later.</span></p>
+  </div>
+  <div class="links">
+   <a href="https://www.imo.org" rel="noopener"><span><b>IMO — International Maritime Organization</b><small><span lang="me">Konvencije SOLAS, STCW, MARPOL</span><span lang="en">SOLAS, STCW and MARPOL conventions</span></small></span><span class="arr">↗</span></a>
+   <a href="https://www.ifsma.org" rel="noopener"><span><b>IFSMA</b><small><span lang="me">Međunarodna federacija udruženja kapetana</span><span lang="en">International Federation of Shipmasters' Associations</span></small></span><span class="arr">↗</span></a>
+   <a href="https://www.ilo.org" rel="noopener"><span><b>ILO — MLC 2006</b><small><span lang="me">Konvencija o radu pomoraca</span><span lang="en">Maritime Labour Convention</span></small></span><span class="arr">↗</span></a>
+   <a href="https://www.ucg.ac.me" rel="noopener"><span><b><span lang="me">Univerzitet Crne Gore</span><span lang="en">University of Montenegro</span></b><small><span lang="me">Fakultet za pomorstvo Kotor</span><span lang="en">Faculty of Maritime Studies, Kotor</span></small></span><span class="arr">↗</span></a>
+   <a href="#pomorci"><span><b><span lang="me">Uprava pomorske sigurnosti i upravljanja lukama</span><span lang="en">Maritime Safety and Port Management Administration</span></b><small><span lang="me">Ovlašćenja i sertifikati (link dodajemo)</span><span lang="en">Certificates of competency (link to be added)</span></small></span><span class="arr">↗</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band dark contact" id="kontakt">
+ <div class="wrap split">
+  <div>
+   <div class="rule"><span lang="me">Kontakt</span><span lang="en">Contact</span></div>
+   <h2><span lang="me">Pišite nam</span><span lang="en">Get in touch</span></h2>
+   <p class="mute lead" style="margin-top:18px"><span lang="me">Za pitanja članova, saradnju i medije.</span><span lang="en">For members' questions, partnerships and the media.</span></p>
+  </div>
+  <dl>
+   <dt><span lang="me">Adresa</span><span lang="en">Address</span></dt><dd><span class="blank"><span lang="me">ulica i broj, grad</span><span lang="en">street, town</span></span></dd>
+   <dt>E-mail</dt><dd><span class="blank"><span lang="me">zvanična adresa</span><span lang="en">official address</span></span></dd>
+   <dt><span lang="me">Telefon</span><span lang="en">Phone</span></dt><dd><span class="blank">+382 …</span></dd>
+   <dt>Web</dt><dd>captainsmontenegro.me</dd>
+  </dl>
+ </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 <span lang="me">Udruženje pomorskih kapetana Crne Gore</span><span lang="en">Association of Master Mariners of Montenegro</span></span><a href="#top"><span lang="me">Na vrh ↑</span><span lang="en">Back to top ↑</span></a></div></footer>
+
+<script>
+{
+const news=[
+ {d:'2026-06-25',me:['Obilježen Dan pomoraca','Članovi udruženja okupili su se u Kotoru povodom Međunarodnog dana pomoraca i odali počast kolegama na moru.'],en:['Day of the Seafarer marked','Members gathered in Kotor for the International Day of the Seafarer to honour colleagues at sea.'],k:0},
+ {d:'2026-10-14',me:['Okrugli sto o položaju pomoraca','Razgovarali smo sa predstavnicima institucija o poreskom statusu, penzijama i zdravstvenoj zaštiti pomoraca.'],en:['Round table on seafarers’ rights','We met institution representatives on seafarers’ tax status, pensions and health care.'],k:1},
+ {d:'2026-11-28',me:['Održana redovna skupština','Skupština je usvojila izvještaj o radu i program aktivnosti za narednu godinu.'],en:['Annual general meeting held','The assembly adopted the annual report and next year’s programme.'],k:2}];
+const pics=[
+ '<rect width="320" height="180" fill="#132b47"/><path d="M0 120 70 80 130 100 200 60 320 95V180H0Z" fill="#203651"/><rect y="128" width="320" height="52" fill="#0c1e33"/><g stroke="#b8955a" fill="none"><circle cx="250" cy="55" r="22"/><path d="M250 33v44M228 55h44"/></g>',
+ '<rect width="320" height="180" fill="#0c1e33"/><g stroke="#b8955a" fill="none" opacity=".8"><ellipse cx="160" cy="112" rx="110" ry="30"/></g><g fill="#2c4462"><circle cx="80" cy="80" r="12"/><circle cx="130" cy="72" r="12"/><circle cx="190" cy="72" r="12"/><circle cx="240" cy="80" r="12"/></g>',
+ '<rect width="320" height="180" fill="#132b47"/><g fill="#0c1e33"><rect x="70" y="60" width="180" height="90"/><path d="M60 60 160 22 260 60Z"/></g><g fill="#b8955a" opacity=".7"><rect x="92" y="78" width="14" height="72"/><rect x="132" y="78" width="14" height="72"/><rect x="172" y="78" width="14" height="72"/><rect x="212" y="78" width="14" height="72"/></g>'];
+const root=document.documentElement;
+const fmt=(iso,l)=>{const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(l==='en'?'en-GB':'sr-Latn-ME',{day:'numeric',month:'long',year:'numeric'})};
+const renderNews=()=>{document.getElementById('news').innerHTML=news.map(n=>`<article class="news"><div class="img"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${pics[n.k]}</svg></div><div class="tx"><time datetime="${n.d}"><span lang="me">${fmt(n.d,'me')}</span><span lang="en">${fmt(n.d,'en')}</span></time><h3><span lang="me">${n.me[0]}</span><span lang="en">${n.en[0]}</span></h3><p><span lang="me">${n.me[1]}</span><span lang="en">${n.en[1]}</span></p></div></article>`).join('')};
+renderNews();
+const opts=[...document.querySelectorAll('#f-rank option')];opts.forEach(o=>o.dataset.me=o.textContent);
+const setLang=l=>{root.dataset.l=l;root.lang=l==='en'?'en':'sr-ME';
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+ opts.forEach(o=>o.textContent=o.dataset[l]);try{localStorage.setItem('upk-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
+let saved=null;try{saved=localStorage.getItem('upk-lang')}catch(e){}
+if(saved==='en'||saved==='me')setLang(saved);
+const hdr=document.querySelector('header'),mb=document.querySelector('.menu');
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+const form=document.getElementById('join'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{e.preventDefault();const en=root.dataset.l==='en';
+ const name=form.querySelector('#f-name'),mail=form.querySelector('#f-mail'),agree=form.querySelector('#f-ok');
+ ok.hidden=false;
+ if(!name.value.trim()||!mail.validity.valid||!mail.value||!agree.checked){ok.textContent=en?'Please fill in your name, a valid e-mail and tick the consent box.':'Molimo unesite ime, ispravan e-mail i označite saglasnost.';return}
+ ok.textContent=en?'Thank you, '+name.value.trim()+'. This is a prototype, so nothing was sent; on the live site this application goes straight to the Association’s e-mail.':'Hvala, '+name.value.trim()+'. Ovo je prototip, pa ništa nije poslato; na pravom sajtu pristupnica stiže direktno na mejl udruženja.'});
+}
+</script>
+</body>
+</html>

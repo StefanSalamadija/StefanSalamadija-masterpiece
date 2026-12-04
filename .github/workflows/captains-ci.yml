@@ -1,0 +1,29 @@
+name: captainsmontenegro.me site
+
+# Checks the association website in captainsmontenegro/ whenever it changes.
+on:
+  push:
+    paths: ['captainsmontenegro/**', '.github/workflows/captains-ci.yml']
+  pull_request:
+    paths: ['captainsmontenegro/**', '.github/workflows/captains-ci.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: captainsmontenegro
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: captainsmontenegro/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

@@ -1,0 +1,25 @@
+{
+  "name": "captainsmontenegro",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/eb-garamond": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "astro": "^7.4.14",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

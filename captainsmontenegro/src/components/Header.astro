@@ -1,0 +1,59 @@
+---
+import { pathFor, type Lang, type PageId } from '../i18n/routes';
+import { t, type UiKey } from '../i18n/ui';
+import BrandMark from './BrandMark.astro';
+import LangSwitch from './LangSwitch.astro';
+interface Props { lang: Lang; alt: string; current?: PageId }
+const { lang, alt, current } = Astro.props;
+const items: [PageId, UiKey][] = [
+  ['about', 'nav.about'], ['news', 'nav.news'], ['membership', 'nav.membership'],
+  ['seafarers', 'nav.seafarers'], ['contact', 'nav.contact'],
+];
+---
+<header class="site-header" id="top">
+  <div class="hd">
+    <a class="brand" href={pathFor('home', lang)}>
+      <BrandMark />
+      <span><b>{t(lang, 'brand.line1')}</b><small>{t(lang, 'brand.line2')}</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label={t(lang, 'nav.label')}>
+      {items.map(([id, key]) => (
+        <a href={pathFor(id, lang)} aria-current={current === id ? 'page' : undefined}>{t(lang, key)}</a>
+      ))}
+    </nav>
+    <LangSwitch lang={lang} alt={alt} />
+    <button class="menu" type="button" aria-controls="main-nav" aria-expanded="false" aria-label={t(lang, 'nav.menu')}>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+</header>
+<script>
+  import { initMenu } from '../scripts/menu';
+  initMenu();
+</script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--navy) 95%, transparent); backdrop-filter: blur(8px); color: var(--on-dark); border-bottom: 1px solid #22395a; }
+  .hd { display: flex; align-items: center; gap: 18px; padding: 10px max(5vw, 16px); max-width: 1340px; margin: 0 auto; position: relative; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+  .brand :global(.mark) { flex: none; }
+  .brand b { font: 600 19px/1.1 var(--serif); display: block; }
+  .brand small { font-size: 12px; color: var(--on-dark-mute); }
+  .main-nav { display: flex; gap: 2px; flex-wrap: wrap; }
+  .main-nav a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 12px; border-radius: 6px; }
+  .main-nav a:hover, .main-nav a[aria-current='page'] { background: #1b3556; }
+  .main-nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--brass); }
+  .menu { display: none; background: none; border: 0; color: inherit; cursor: pointer; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border-radius: 6px; }
+  @media (max-width: 960px) {
+    .menu { display: inline-flex; }
+    .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--navy); flex-direction: column; padding: 8px max(5vw, 16px) 16px; border-bottom: 1px solid #22395a; }
+    .main-nav.open { display: flex; }
+    .main-nav a { padding: 14px 12px; }
+    .brand small { display: none; }
+  }
+  @media (max-width: 480px) {
+    .hd { gap: 8px; }
+    .brand { gap: 9px; }
+    .brand b { font-size: 16px; }
+    .brand :global(.mark) { width: 34px; height: 34px; }
+  }
+</style>

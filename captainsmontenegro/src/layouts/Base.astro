@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { altPath, otherLang, type Lang, type PageId } from '../i18n/routes';
+import { t } from '../i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  alt?: string;
+  /** false when the page has no counterpart in the other language (untranslated article). */
+  hasAlt?: boolean;
+  image?: string;
+  noindex?: boolean;
+  current?: PageId;
+}
+const { lang, title, description, path, alt, current, noindex = false } = Astro.props;
+const altHref = alt ?? altPath(path, otherLang(lang));
+const name = lang === 'me' ? 'Udruženje pomorskih kapetana Crne Gore' : 'Association of Master Mariners of Montenegro';
+const fullTitle = title ? `${title} · ${name}` : name;
+---
+<!doctype html>
+<html lang={lang === 'me' ? 'sr-Latn-ME' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(lang, 'skip')}</a>
+    <Header lang={lang} alt={altHref} current={current} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} name={name} />
+  </body>
+</html>

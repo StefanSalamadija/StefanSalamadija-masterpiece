@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang; alt: string }
+const { lang, alt } = Astro.props;
+---
+<nav class="lang" aria-label={t(lang, 'lang.label')}>
+  {lang === 'me'
+    ? <><span aria-current="true" lang="sr-Latn-ME">ME</span><a href={alt} hreflang="en" lang="en">EN</a></>
+    : <><a href={alt} hreflang="sr-ME" lang="sr-Latn-ME">ME</a><span aria-current="true" lang="en">EN</span></>}
+</nav>
+<style>
+  .lang { display: flex; border: 1px solid #3a5272; border-radius: 999px; overflow: hidden; flex: none; }
+  .lang > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .lang [aria-current] { background: var(--brass); color: var(--navy); }
+  .lang a:hover { background: #1b3556; }
+  @media (max-width: 480px) { .lang > * { padding: 0 11px; } }
+</style>

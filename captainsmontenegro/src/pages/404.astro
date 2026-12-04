@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base lang="me" title="Stranica nije pronađena" description="Stranica nije pronađena / Page not found" path="/404" alt="/en/" noindex>
+  <section class="band notfound">
+    <div class="wrap">
+      <div class="rule">404</div>
+      <h1>Stranica nije pronađena</h1>
+      <p class="lead mute" lang="en">Page not found</p>
+      <div class="btns">
+        <a class="btn gold" href="/">Početna strana</a>
+        <a class="btn ghost" href="/en/" lang="en">English home page</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>.notfound .lead { margin: 12px 0 28px; }</style>
