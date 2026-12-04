@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { normalizeDate } from './lib/news';
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 
@@ -8,7 +9,7 @@ const news = defineCollection({
   loader: glob({ pattern: '*.md', base: process.env.NEWS_DIR ?? './src/content/news' }),
   schema: z
     .object({
-      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+      date: z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'), z.date()]).transform(normalizeDate),
       draft: z.boolean().default(false),
       featured: z.boolean().default(false),
       title: text(300),

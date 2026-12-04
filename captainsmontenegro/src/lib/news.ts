@@ -34,3 +34,13 @@ export function formatDate(iso: string, lang: Lang): string {
     day: 'numeric', month: 'long', year: 'numeric',
   });
 }
+
+/**
+ * News dates are calendar days stored as YYYY-MM-DD. A CMS may save them unquoted, which YAML
+ * parses into a Date at UTC midnight; read the UTC parts back so the day never shifts.
+ */
+export function normalizeDate(value: string | Date): string {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString().slice(0, 10);
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  throw new Error(`date must be YYYY-MM-DD, got ${String(value)}`);
+}

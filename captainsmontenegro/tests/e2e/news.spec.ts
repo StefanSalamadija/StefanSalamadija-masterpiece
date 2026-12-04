@@ -61,3 +61,8 @@ test('the gallery moves with its buttons', async ({ page }) => {
   await page.getByRole('button', { name: 'Sljedeća fotografija' }).click();
   await expect.poll(() => track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
+
+test('an unquoted date from the CMS keeps its calendar day', async ({ page }) => {
+  await page.goto('/en/news/skupstina');
+  await expect(page.locator('main time').first()).toHaveText('28 November 2026');
+});

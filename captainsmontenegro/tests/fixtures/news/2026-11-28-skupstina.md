@@ -1,5 +1,5 @@
 ---
-date: "2026-11-28"
+date: 2026-11-28
 title: Održana redovna skupština
 summary: Skupština je usvojila izvještaj o radu.
 en:

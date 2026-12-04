@@ -39,3 +39,17 @@ describe('sortNews', () => {
     expect(sortNews(items).map((x) => x.slug)).toEqual(['star', 'plain', 'old']);
   });
 });
+
+import { normalizeDate } from '../../src/lib/news';
+
+describe('normalizeDate', () => {
+  test('accepts a quoted date string as it is', () => {
+    expect(normalizeDate('2026-06-25')).toBe('2026-06-25');
+  });
+  test('turns an unquoted YAML date (parsed as UTC midnight) back into its calendar day', () => {
+    expect(normalizeDate(new Date(Date.UTC(2026, 5, 25)))).toBe('2026-06-25');
+  });
+  test('rejects anything else', () => {
+    expect(() => normalizeDate('25.06.2026')).toThrow();
+  });
+});

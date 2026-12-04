@@ -1,0 +1,446 @@
+# Pages CMS configuration (https://pagescms.org) for captainsmontenegro.me.
+# Field names must match the zod schemas in src/lib/data.ts and src/content.config.ts;
+# tests/unit/cms-config.test.ts checks that they do.
+media:
+  input: public/uploads
+  output: /uploads
+content:
+- name: news
+  label: Vijesti
+  type: collection
+  path: src/content/news
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    fields:
+    - title
+    - date
+    - draft
+    primary: title
+  fields:
+  - name: title
+    label: Naslov (CG)
+    type: string
+    required: true
+    options:
+      maxlength: 300
+  - name: date
+    label: Datum
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: summary
+    label: Kratak opis (CG)
+    type: text
+    required: true
+    description: Jedna ili dvije rečenice; prikazuje se na spisku vijesti i pri dijeljenju.
+    options:
+      maxlength: 240
+  - name: body
+    label: Tekst (CG)
+    type: rich-text
+  - name: image
+    label: Naslovna fotografija
+    type: image
+    options: &id001
+      path: public/uploads/images
+  - name: imageAlt
+    label: Opis fotografije
+    type: string
+    description: Šta je na fotografiji, za slijepe i slabovide. Obavezno ako ima fotografije.
+  - name: gallery
+    label: Galerija
+    type: object
+    list: true
+    fields:
+    - name: src
+      label: Fotografija
+      type: image
+      options: *id001
+    - name: alt
+      label: Opis fotografije
+      type: string
+  - name: featured
+    label: Istaknuto
+    type: boolean
+    default: false
+  - name: draft
+    label: Nacrt — ne objavljuj
+    type: boolean
+    default: false
+    description: Uključite dok vijest nije spremna; neće se pojaviti na sajtu.
+  - name: en
+    label: English translation (optional)
+    type: object
+    description: Ostavite prazno ako nema prevoda; vijest se tada ne prikazuje na engleskoj verziji. Ako unosite prevod, naslov
+      i kratak opis su obavezni.
+    fields:
+    - name: title
+      label: Title
+      type: string
+    - name: summary
+      label: Summary
+      type: text
+      options:
+        maxlength: 240
+    - name: body
+      label: Text
+      type: rich-text
+- name: settings
+  label: Kontakt i podešavanja
+  type: file
+  path: src/data/settings.json
+  fields:
+  - name: nameMe
+    label: Naziv udruženja (CG)
+    type: string
+    required: true
+  - name: nameEn
+    label: Naziv udruženja (EN)
+    type: string
+    required: true
+  - name: address
+    label: Adresa
+    type: string
+  - name: email
+    label: Zvanični e-mail
+    type: string
+    description: Prikazuje se na sajtu i u porukama o grešci formi.
+  - name: phone
+    label: Telefon
+    type: string
+  - name: facebook
+    label: Facebook stranica (adresa)
+    type: string
+  - name: linkedin
+    label: LinkedIn stranica (adresa)
+    type: string
+  - name: ifsmaMember
+    label: Članica IFSMA
+    type: boolean
+  - name: web3formsKey
+    label: Web3Forms ključ
+    type: string
+    hidden: true
+  - name: cfAnalyticsToken
+    label: Cloudflare Analytics token
+    type: string
+    hidden: true
+- name: board
+  label: Uprava
+  type: file
+  path: src/data/board.json
+  fields:
+  - name: members
+    label: Članovi uprave
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Ime i prezime
+      type: string
+    - name: roleMe
+      label: Funkcija (CG)
+      type: string
+      required: true
+    - name: roleEn
+      label: Function (EN)
+      type: string
+      required: true
+    - name: photo
+      label: Fotografija
+      type: image
+      options: *id001
+    - name: order
+      label: Redoslijed
+      type: number
+      required: true
+      default: 1
+- name: documents
+  label: Dokumenti
+  type: file
+  path: src/data/documents.json
+  fields:
+  - name: items
+    label: Dokumenti
+    type: object
+    list: true
+    fields:
+    - name: titleMe
+      label: Naziv (CG)
+      type: string
+      required: true
+    - name: titleEn
+      label: Title (EN)
+      type: string
+    - name: file
+      label: PDF fajl
+      type: file
+      description: Za pristupnicu neka naziv fajla sadrži riječ „pristupnica“.
+      options:
+        path: public/uploads/docs
+- name: links
+  label: Korisni linkovi
+  type: file
+  path: src/data/links.json
+  fields:
+  - name: items
+    label: Linkovi
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: Naziv
+      type: string
+      required: true
+    - name: descMe
+      label: Opis (CG)
+      type: string
+    - name: descEn
+      label: Description (EN)
+      type: string
+    - name: url
+      label: Adresa
+      type: string
+      description: Mora početi sa https://, inače se link ne prikazuje.
+- name: pages
+  label: Tekstovi stranica
+  type: group
+  items:
+  - name: page-home
+    label: Početna
+    type: file
+    path: src/data/pages/home.json
+    fields:
+    - name: me
+      label: Crnogorski
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: goals
+      label: Ciljevi
+      type: object
+      list: true
+      fields:
+      - name: icon
+        label: Ikonica
+        type: select
+        options:
+          values:
+          - value: flag
+            label: Sidro
+          - value: shield
+            label: Štit
+          - value: cap
+            label: Obrazovanje
+          - value: globe
+            label: Globus
+      - name: titleMe
+        label: Naslov (CG)
+        type: string
+        required: true
+      - name: titleEn
+        label: Title (EN)
+        type: string
+      - name: textMe
+        label: Tekst (CG)
+        type: text
+        required: true
+      - name: textEn
+        label: Text (EN)
+        type: text
+  - name: page-about
+    label: O nama
+    type: file
+    path: src/data/pages/about.json
+    fields:
+    - name: me
+      label: Crnogorski
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+  - name: page-membership
+    label: Članstvo
+    type: file
+    path: src/data/pages/membership.json
+    fields:
+    - name: me
+      label: Crnogorski
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: steps
+      label: Koraci do članstva
+      type: object
+      list: true
+      fields:
+      - name: titleMe
+        label: Naslov (CG)
+        type: string
+        required: true
+      - name: titleEn
+        label: Title (EN)
+        type: string
+      - name: textMe
+        label: Tekst (CG)
+        type: text
+        required: true
+      - name: textEn
+        label: Text (EN)
+        type: text
+  - name: page-seafarers
+    label: Za pomorce
+    type: file
+    path: src/data/pages/seafarers.json
+    fields:
+    - name: me
+      label: Crnogorski
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+  - name: page-contact
+    label: Kontakt
+    type: file
+    path: src/data/pages/contact.json
+    fields:
+    - name: me
+      label: Crnogorski
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+  - name: page-privacy
+    label: Privatnost
+    type: file
+    path: src/data/pages/privacy.json
+    fields:
+    - name: me
+      label: Crnogorski
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
+    - name: en
+      label: English
+      type: object
+      fields:
+      - name: title
+        label: Naslov
+        type: string
+      - name: intro
+        label: Uvod
+        type: text
+      - name: body
+        label: Tekst
+        type: rich-text
